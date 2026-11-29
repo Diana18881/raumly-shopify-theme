@@ -1,0 +1,22 @@
+name: Theme Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  theme-check:
+    name: Lint Liquid, JSON and translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Shopify Theme Check
+        run: npx --yes @shopify/cli@latest theme check --fail-level error
+        env:
+          SHOPIFY_CLI_NO_ANALYTICS: '1'
