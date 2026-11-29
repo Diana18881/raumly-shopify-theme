@@ -17,7 +17,12 @@
     "checkout": "Zur Kasse",
     "title": "Warenkorb",
     "update": "Aktualisieren",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "browse": "Räume entdecken",
+    "close": "Warenkorb schließen",
+    "empty": "Ihr Warenkorb ist leer.",
+    "subtotal": "Zwischensumme",
+    "taxes_note": "Inkl. MwSt. Bezahlung an der Kasse."
   },
   "customers": {
     "login": {
@@ -71,5 +76,13 @@
     "submit": "Suchen",
     "no_results_html": "Keine Ergebnisse für {{ terms }}",
     "results_for_html": "{{ count }} Ergebnisse für {{ terms }}"
+  },
+  "product": {
+    "availability_note": "Die Verfügbarkeit wird nach der Buchung per E-Mail bestätigt.",
+    "breadcrumbs": "Brotkrumen-Navigation",
+    "date": "Datum",
+    "guests": "Personen",
+    "home": "Start",
+    "start_time": "Startzeit"
   }
 }

@@ -17,7 +17,12 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "browse": "Browse rooms",
+    "close": "Close cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes included. Payment at checkout."
   },
   "customers": {
     "login": {
@@ -71,5 +76,13 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "product": {
+    "availability_note": "Availability is confirmed by email after booking.",
+    "breadcrumbs": "Breadcrumbs",
+    "date": "Date",
+    "guests": "Guests",
+    "home": "Home",
+    "start_time": "Start time"
   }
 }

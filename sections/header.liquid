@@ -43,7 +43,7 @@
         </a>
       {%- endif -%}
 
-      <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" aria-label="{{ 'header.cart' | t: count: cart.item_count }}">
+      <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" data-cart-open aria-label="{{ 'header.cart' | t: count: cart.item_count }}">
         {% render 'icon', name: 'bag', size: 22 %}
         <span class="site-header__cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
       </a>

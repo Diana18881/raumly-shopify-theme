@@ -1,0 +1,276 @@
+<cart-drawer data-section-id="{{ section.id }}">
+  <dialog class="cart-drawer" aria-labelledby="CartDrawerTitle">
+    <div class="cart-drawer__inner" data-cart-drawer-content>
+      <header class="cart-drawer__header">
+        <h2 id="CartDrawerTitle" class="h2">{{ 'cart.title' | t }}</h2>
+        <button type="button" class="cart-drawer__close" data-cart-close aria-label="{{ 'cart.close' | t }}">
+          {% render 'icon', name: 'close', size: 24 %}
+        </button>
+      </header>
+
+      {%- if cart.item_count > 0 -%}
+        <ul class="cart-drawer__items" role="list">
+          {%- for item in cart.items -%}
+            <li class="cart-drawer__item">
+              <a href="{{ item.url }}" class="cart-drawer__image" tabindex="-1">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {%- endif -%}
+              </a>
+              <div class="cart-drawer__details">
+                <a href="{{ item.url }}" class="cart-drawer__title">{{ item.product.title }}</a>
+                <p class="text-small text-secondary">{{ item.variant.title }}</p>
+                {%- unless item.properties == empty -%}
+                  <dl class="cart-drawer__properties text-small">
+                    {%- for property in item.properties -%}
+                      {%- assign first_char = property.first | slice: 0 -%}
+                      {%- if property.last != blank and first_char != '_' -%}
+                        <div><dt>{{ property.first }}:</dt> <dd>{{ property.last }}</dd></div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </dl>
+                {%- endunless -%}
+                <button type="button" class="cart-drawer__remove text-small" data-cart-remove="{{ item.key }}">
+                  {{ 'cart.remove' | t }}
+                </button>
+              </div>
+              <p class="cart-drawer__price">{{ item.final_line_price | money_without_trailing_zeros }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <footer class="cart-drawer__footer">
+          <p class="cart-drawer__total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money_without_trailing_zeros }}</strong>
+          </p>
+          <p class="text-small text-secondary">{{ 'cart.taxes_note' | t }}</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            {%- assign checkout_label = 'cart.checkout' | t -%}
+            {% render 'button', label: checkout_label, type: 'submit', class: 'cart-drawer__checkout' %}
+            <input type="hidden" name="checkout" value="1">
+          </form>
+        </footer>
+      {%- else -%}
+        <div class="cart-drawer__empty">
+          <p class="text-secondary">{{ 'cart.empty' | t }}</p>
+          {%- assign browse_label = 'cart.browse' | t -%}
+          {% render 'button', label: browse_label, url: routes.all_products_collection_url, style: 'secondary' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </dialog>
+</cart-drawer>
+
+{% javascript %}
+  class CartDrawer extends HTMLElement {
+    connectedCallback() {
+      this.sectionId = this.dataset.sectionId;
+      this.dialog = this.querySelector('dialog');
+      this.addEventListener('click', (event) => this.onClick(event));
+      this.dialog.addEventListener('click', (event) => {
+        if (event.target === this.dialog) this.close();
+      });
+      document.querySelectorAll('[data-cart-open]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          this.open(link);
+        });
+      });
+    }
+
+    open(opener) {
+      this.opener = opener;
+      this.dialog.showModal();
+    }
+
+    close() {
+      this.dialog.close();
+      if (this.opener) this.opener.focus();
+    }
+
+    render(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const next = doc.querySelector('[data-cart-drawer-content]');
+      this.querySelector('[data-cart-drawer-content]').replaceWith(next);
+      this.updateCount();
+    }
+
+    async updateCount() {
+      const cart = await fetch(`${window.Shopify.routes.root}cart.js`).then((r) => r.json());
+      document.querySelectorAll('[data-cart-count]').forEach((badge) => {
+        badge.textContent = cart.item_count;
+        badge.hidden = cart.item_count === 0;
+      });
+    }
+
+    async onClick(event) {
+      if (event.target.closest('[data-cart-close]')) {
+        this.close();
+        return;
+      }
+      const remove = event.target.closest('[data-cart-remove]');
+      if (!remove) return;
+      remove.setAttribute('aria-disabled', 'true');
+      const response = await fetch(`${window.Shopify.routes.root}cart/change.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: remove.dataset.cartRemove, quantity: 0, sections: [this.sectionId] }),
+      });
+      const data = await response.json();
+      this.render(data.sections[this.sectionId]);
+    }
+  }
+
+  if (!customElements.get('cart-drawer')) customElements.define('cart-drawer', CartDrawer);
+{% endjavascript %}
+
+{% stylesheet %}
+  .cart-drawer {
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+  }
+
+  .cart-drawer::backdrop {
+    background-color: rgb(20 24 29 / 0.45);
+  }
+
+  .cart-drawer[open] {
+    animation: cart-drawer-in 0.25s ease-out;
+  }
+
+  @keyframes cart-drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  .cart-drawer__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-24);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .cart-drawer__close,
+  .cart-drawer__remove {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .cart-drawer__remove {
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+  }
+
+  .cart-drawer__items {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--space-8) var(--space-24);
+    list-style: none;
+  }
+
+  .cart-drawer__item {
+    display: grid;
+    grid-template-columns: 88px 1fr auto;
+    gap: var(--space-16);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .cart-drawer__image {
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-muted);
+  }
+
+  .cart-drawer__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cart-drawer__details {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .cart-drawer__title {
+    font-weight: var(--font-body-weight-semibold);
+    text-decoration: none;
+  }
+
+  .cart-drawer__properties div {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .cart-drawer__properties dt {
+    color: var(--color-text-secondary);
+  }
+
+  .cart-drawer__properties dd {
+    margin: 0;
+  }
+
+  .cart-drawer__price {
+    font-weight: var(--font-body-weight-semibold);
+  }
+
+  .cart-drawer__footer {
+    display: grid;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .cart-drawer__total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.125rem;
+  }
+
+  .cart-drawer__checkout {
+    width: 100%;
+  }
+
+  .cart-drawer__empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-16);
+    padding: var(--space-48) var(--space-24);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart-drawer[open] {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

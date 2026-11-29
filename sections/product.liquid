@@ -1,50 +1,433 @@
-{% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign district = product.metafields.custom.district.value
+  assign area = product.metafields.custom.area.value
+  assign capacity = product.metafields.custom.capacity.value
+  assign price_unit = product.metafields.custom.price_unit.value
+  assign is_hourly = false
+  if price_unit == 'Stunde' or price_unit == 'Hour'
+    assign is_hourly = true
+  endif
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign images = product.media | where: 'media_type', 'image'
+%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
-{% endcomment %}
+<div class="product section">
+  <nav class="product__breadcrumbs text-small text-secondary" aria-label="{{ 'product.breadcrumbs' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'product.home' | t }}</a>
+    <span aria-hidden="true">/</span>
+    {%- if collection -%}
+      <a href="{{ collection.url }}">{{ collection.title }}</a>
+      <span aria-hidden="true">/</span>
+    {%- endif -%}
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+  <div class="product__layout">
+    <div class="product__gallery product__gallery--{{ images.size | at_most: 3 }}">
+      {%- for media in images limit: 3 -%}
+        {%- liquid
+          assign image_loading = 'lazy'
+          if forloop.first
+            assign image_loading = 'eager'
+          endif
+        -%}
+        <div class="product__media">
+          {{
+            media.preview_image
+            | image_url: width: 1600
+            | image_tag:
+              loading: image_loading,
+              sizes: '(min-width: 990px) 58vw, 100vw',
+              widths: '600, 900, 1200, 1600',
+              alt: media.alt
+          }}
+        </div>
+      {%- else -%}
+        <div class="product__media">{{ 'image' | placeholder_svg_tag }}</div>
+      {%- endfor -%}
+    </div>
+
+    <div class="product__info">
+      {%- if district != blank -%}
+        <p class="product__location text-small text-secondary">{% render 'icon', name: 'pin', size: 16 %} {{ district }}</p>
+      {%- endif -%}
+      <h1 class="h1">{{ product.title }}</h1>
+
+      {%- if area != blank or capacity != blank -%}
+        <ul class="product__facts" role="list">
+          {%- if area != blank -%}
+            <li>{% render 'icon', name: 'area', size: 20 %} {{ 'room.area' | t: area: area }}</li>
+          {%- endif -%}
+          {%- if capacity != blank -%}
+            <li>{% render 'icon', name: 'users', size: 20 %} {{ 'room.capacity' | t: count: capacity }}</li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      <booking-form class="product__booking" data-section-id="{{ section.id }}">
+        <p class="product__price" aria-live="polite">
+          <span class="product__price-value" data-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          <span class="text-secondary" data-price-label>{{ current_variant.title }}</span>
+        </p>
+
+        {% form 'product', product, class: 'product__form', novalidate: 'novalidate' %}
+          <fieldset class="product__fieldset">
+            <legend class="product__legend">{{ product.options.first }}</legend>
+            <div class="product__variants">
+              {%- for variant in product.variants -%}
+                <label class="product__variant">
+                  <input
+                    type="radio"
+                    name="id"
+                    value="{{ variant.id }}"
+                    data-price="{{ variant.price | money_without_trailing_zeros | escape }}"
+                    data-title="{{ variant.title | escape }}"
+                    {% if variant == current_variant %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                  <span>
+                    <strong>{{ variant.title }}</strong>
+                    <span class="text-small text-secondary">{{ variant.price | money_without_trailing_zeros }}</span>
+                  </span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          <div class="product__fields">
+            <label class="product__field">
+              <span class="product__field-label">{{ 'product.date' | t }}</span>
+              <input type="date" name="properties[{{ 'product.date' | t }}]" min="{{ today }}" required>
+            </label>
+
+            {%- if is_hourly -%}
+              <label class="product__field">
+                <span class="product__field-label">{{ 'product.start_time' | t }}</span>
+                <select name="properties[{{ 'product.start_time' | t }}]" required>
+                  {%- for hour in (8..20) -%}
+                    {%- assign label = hour | prepend: '0' | slice: -2, 2 | append: ':00' -%}
+                    <option value="{{ label }}" {% if hour == 10 %}selected{% endif %}>{{ label }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+
+            <label class="product__field">
+              <span class="product__field-label">{{ 'product.guests' | t }}</span>
+              <input
+                type="number"
+                name="properties[{{ 'product.guests' | t }}]"
+                min="1"
+                {% if capacity != blank %}max="{{ capacity }}"{% endif %}
+                value="{{ capacity | at_most: 4 | default: 2 }}"
+                required
+              >
+            </label>
+          </div>
+
+          <p class="product__error text-small" role="alert" data-booking-error hidden></p>
+
+          {% render 'button', label: section.settings.button_label, type: 'submit', class: 'product__submit', icon: true %}
+          <p class="product__note text-small text-secondary">{{ 'product.availability_note' | t }}</p>
+        {% endform %}
+      </booking-form>
+
+      <div class="product__description">{{ product.description }}</div>
+    </div>
+  </div>
 </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+{% javascript %}
+  class BookingForm extends HTMLElement {
+    connectedCallback() {
+      this.form = this.querySelector('.product__form');
+      this.error = this.querySelector('[data-booking-error]');
+      this.submit = this.querySelector('[type="submit"]');
+      this.form.addEventListener('change', (event) => {
+        if (event.target.name === 'id') this.updateVariant(event.target);
+      });
+      this.form.addEventListener('submit', (event) => this.onSubmit(event));
+    }
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+    updateVariant(input) {
+      this.querySelector('[data-price]').textContent = input.dataset.price;
+      this.querySelector('[data-price-label]').textContent = input.dataset.title;
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', input.value);
+      window.history.replaceState({}, '', url);
+    }
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
+    async onSubmit(event) {
+      if (!this.form.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+      const drawer = document.querySelector('cart-drawer');
+      if (!drawer || !window.fetch) return;
+      event.preventDefault();
 
-    <input type="text" name="quantity" min="1" value="1">
+      this.error.hidden = true;
+      this.submit.setAttribute('aria-disabled', 'true');
+      const body = new FormData(this.form);
+      body.append('sections', drawer.sectionId);
+      body.append('sections_url', window.location.pathname);
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
-</div>
+      try {
+        const response = await fetch(`${window.Shopify.routes.root}cart/add.js`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.description || data.message);
+        drawer.render(data.sections[drawer.sectionId]);
+        drawer.open(this.submit);
+      } catch (error) {
+        this.error.textContent = error.message;
+        this.error.hidden = false;
+      } finally {
+        this.submit.removeAttribute('aria-disabled');
+      }
+    }
+  }
+
+  if (!customElements.get('booking-form')) customElements.define('booking-form', BookingForm);
+{% endjavascript %}
+
+{% stylesheet %}
+  .product__breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-24);
+  }
+
+  .product__breadcrumbs a {
+    text-decoration: none;
+  }
+
+  .product__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-48);
+    align-items: start;
+  }
+
+  .product__gallery {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .product__gallery--2,
+  .product__gallery--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product__gallery--2 .product__media:first-child,
+  .product__gallery--3 .product__media:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .product__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-muted);
+  }
+
+  .product__media img,
+  .product__media svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product__info {
+    position: sticky;
+    top: calc(var(--space-96) + var(--space-8));
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .product__location,
+  .product__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .product__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24);
+    padding: 0;
+    list-style: none;
+  }
+
+  .product__facts .icon {
+    color: var(--color-text-accent);
+  }
+
+  .product__booking {
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.25);
+  }
+
+  .product__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-8);
+  }
+
+  .product__price-value {
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight);
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .product__form {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .product__fieldset {
+    padding: 0;
+    border: 0;
+  }
+
+  .product__legend,
+  .product__field-label {
+    margin-bottom: var(--space-8);
+    font-size: 0.8125rem;
+    font-weight: var(--font-body-weight-semibold);
+  }
+
+  .product__variants {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .product__variant {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .product__variant input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .product__variant > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-12) var(--space-16);
+    border: 1.5px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .product__variant input:checked + span {
+    border-color: var(--color-bg-accent);
+    background-color: var(--color-bg-accent-subtle);
+  }
+
+  .product__variant input:focus-visible + span {
+    outline: 2px solid var(--color-bg-accent);
+    outline-offset: 2px;
+  }
+
+  .product__variant input:disabled + span {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .product__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-12);
+  }
+
+  .product__field {
+    display: grid;
+  }
+
+  .product__field input,
+  .product__field select {
+    min-height: 48px;
+    padding: var(--space-8) var(--space-12);
+    border: 1.5px solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+  }
+
+  .product__field input:focus,
+  .product__field select:focus {
+    border-color: var(--color-bg-accent);
+    outline: none;
+  }
+
+  .product__submit {
+    width: 100%;
+    padding-block: var(--space-16);
+  }
+
+  .product__error {
+    padding: var(--space-12);
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in srgb, #c2412d 10%, transparent);
+    color: #c2412d;
+  }
+
+  .product__error[hidden] {
+    display: none;
+  }
+
+  .product__note {
+    text-align: center;
+  }
+
+  .product__description {
+    color: var(--color-text-secondary);
+  }
+
+  .product__description ul {
+    padding-left: 1.2em;
+  }
+
+  @media (max-width: 989px) {
+    .product__layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-32);
+    }
+
+    .product__info {
+      position: static;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.product",
-  "settings": [],
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Booking button label",
+      "default": "Jetzt buchen"
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }
