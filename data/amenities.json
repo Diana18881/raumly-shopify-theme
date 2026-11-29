@@ -1,0 +1,10 @@
+[
+  { "handle": "wlan", "name": "Highspeed-WLAN", "icon": "wifi" },
+  { "handle": "technik", "name": "Beamer & Bildschirm", "icon": "screen" },
+  { "handle": "kueche", "name": "Küche", "icon": "kitchen" },
+  { "handle": "kaffee", "name": "Kaffee inklusive", "icon": "coffee" },
+  { "handle": "tageslicht", "name": "Viel Tageslicht", "icon": "sun" },
+  { "handle": "tontechnik", "name": "Tontechnik", "icon": "mic" },
+  { "handle": "barrierefrei", "name": "Barrierefrei", "icon": "access" },
+  { "handle": "parkplatz", "name": "Parkplätze", "icon": "car" }
+]

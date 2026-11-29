@@ -1,0 +1,5 @@
+query AmenityDefinition($type: String!) {
+  metaobjectDefinitionByType(type: $type) {
+    id
+  }
+}

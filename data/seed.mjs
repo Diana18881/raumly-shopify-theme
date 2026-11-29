@@ -1,6 +1,6 @@
 // Seeds a Shopify dev store with Raumly demo data via `shopify store execute` (Admin GraphQL 2026-07).
 // Usage:  node data/seed.mjs <store>.myshopify.com
-// Needs:  shopify store auth --store <store> --scopes read_products,write_products,read_publications,write_publications,read_online_store_navigation,write_online_store_navigation,read_locales,write_locales,read_markets_home
+// Needs:  shopify store auth --store <store> --scopes read_products,write_products,read_publications,write_publications,read_online_store_navigation,write_online_store_navigation,read_locales,write_locales,read_markets_home,read_metaobject_definitions,write_metaobject_definitions,read_metaobjects,write_metaobjects
 // Safe to re-run: products are upserted by handle, existing definitions/collections are skipped.
 
 import { execFileSync } from 'node:child_process';
@@ -52,6 +52,44 @@ for (const [key, name, type] of definitions) {
   console.log(`✓ metafield definition custom.${key}`);
 }
 
+// 1b. Amenities as metaobjects (type "amenity") + product list reference custom.amenities
+const amenities = JSON.parse(readFileSync(join(here, 'amenities.json'), 'utf8'));
+const createdDefinition = run('metaobject-definition-create', {
+  definition: {
+    type: 'amenity',
+    name: 'Ausstattung',
+    displayNameKey: 'name',
+    access: { storefront: 'PUBLIC_READ' },
+    fieldDefinitions: [
+      { key: 'name', name: 'Name', type: 'single_line_text_field', required: true },
+      { key: 'icon', name: 'Icon', type: 'single_line_text_field' },
+    ],
+  },
+}, { mutation: true }).metaobjectDefinitionCreate;
+check('amenity definition', createdDefinition);
+const amenityDefinitionId = createdDefinition.metaobjectDefinition?.id
+  ?? run('metaobject-definition-by-type', { type: 'amenity' }).metaobjectDefinitionByType.id;
+console.log('✓ metaobject definition amenity');
+
+const amenityIds = {};
+for (const amenity of amenities) {
+  const res = run('metaobject-upsert', {
+    handle: { type: 'amenity', handle: amenity.handle },
+    metaobject: { fields: [{ key: 'name', value: amenity.name }, { key: 'icon', value: amenity.icon }] },
+  }, { mutation: true }).metaobjectUpsert;
+  check(`amenity ${amenity.handle}`, res);
+  amenityIds[amenity.handle] = res.metaobject.id;
+}
+console.log(`✓ ${amenities.length} amenities`);
+
+check('definition amenities', run('metafield-definition-create', {
+  definition: {
+    name: 'Ausstattung', namespace: 'custom', key: 'amenities', type: 'list.metaobject_reference', ownerType: 'PRODUCT', pin: true,
+    validations: [{ name: 'metaobject_definition_id', value: amenityDefinitionId }],
+  },
+}, { mutation: true }).metafieldDefinitionCreate);
+console.log('✓ metafield definition custom.amenities');
+
 // 2. Online Store publication
 const publications = run('publications').publications.nodes;
 const onlineStore = publications.find((p) => /online store|onlineshop/i.test(p.catalog?.title ?? ''));
@@ -83,6 +121,9 @@ for (const room of rooms) {
         { namespace: 'custom', key: 'area', type: 'number_integer', value: String(room.area) },
         { namespace: 'custom', key: 'capacity', type: 'number_integer', value: String(room.capacity) },
         { namespace: 'custom', key: 'price_unit', type: 'single_line_text_field', value: room.unit },
+        ...(room.amenities?.length
+          ? [{ namespace: 'custom', key: 'amenities', type: 'list.metaobject_reference', value: JSON.stringify(room.amenities.map((h) => amenityIds[h])) }]
+          : []),
       ],
       files: room.images.map((img) => ({ originalSource: img.url, alt: img.alt, contentType: 'IMAGE' })),
     },

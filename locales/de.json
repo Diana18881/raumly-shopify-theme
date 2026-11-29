@@ -96,7 +96,8 @@
     "extras": "Extras hinzufügen",
     "for_booking": "Für",
     "per_guest": "pro Person",
-    "total": "Gesamt"
+    "total": "Gesamt",
+    "amenities": "Ausstattung"
   },
   "collection": {
     "apply": "Filter anwenden",

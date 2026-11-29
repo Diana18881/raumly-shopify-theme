@@ -92,6 +92,21 @@
         </ul>
       {%- endif -%}
 
+      {%- assign amenities = product.metafields.custom.amenities.value -%}
+      {%- if amenities != blank -%}
+        <div class="product__amenities">
+          <p class="product__legend">{{ 'product.amenities' | t }}</p>
+          <ul class="product__amenity-list" role="list" data-animate-stagger>
+            {%- for amenity in amenities -%}
+              <li class="product__amenity" data-animate>
+                {% render 'icon', name: amenity.icon.value, size: 18 %}
+                <span>{{ amenity.name.value }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
       <booking-form class="product__booking" data-section-id="{{ section.id }}" data-for-label="{{ 'product.for_booking' | t | escape }}">
         <p class="product__price" aria-live="polite">
           <span class="product__price-value" data-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
@@ -708,6 +723,31 @@
 
   .product__description ul {
     padding-left: 1.2em;
+  }
+
+  .product__amenity-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product__amenity {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    font-size: 0.875rem;
+    font-weight: var(--font-body-weight-medium);
+  }
+
+  .product__amenity .icon {
+    color: var(--color-text-accent);
   }
 
   .product__extras {

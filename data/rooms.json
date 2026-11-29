@@ -28,6 +28,13 @@
         "alt": "Leseecke mit Bücherwand und Leiter",
         "credit": "Tim Wildsmith / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "technik",
+      "kueche",
+      "tageslicht",
+      "kaffee"
     ]
   },
   {
@@ -54,6 +61,12 @@
         "alt": "Arbeitsplätze mit Bildschirmen",
         "credit": "Annie Spratt / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "technik",
+      "kaffee",
+      "tageslicht"
     ]
   },
   {
@@ -85,6 +98,12 @@
         "alt": "Großes Studio mit weißem Hintergrund und Lichtrigs",
         "credit": "National Asian Culture Center / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "tageslicht",
+      "parkplatz",
+      "barrierefrei"
     ]
   },
   {
@@ -109,6 +128,13 @@
         "alt": "Stuhlreihen für Konferenzbestuhlung",
         "credit": "Wesley Tingey / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "tontechnik",
+      "kueche",
+      "barrierefrei",
+      "parkplatz"
     ]
   },
   {
@@ -135,6 +161,13 @@
         "alt": "Konferenzraum mit ovalem Tisch und Bildschirm",
         "credit": "john renzzel / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "technik",
+      "kaffee",
+      "tageslicht",
+      "barrierefrei"
     ]
   },
   {
@@ -159,6 +192,11 @@
         "alt": "Coworking-Bereich mit Pflanzen und Kunst",
         "credit": "T / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "kueche",
+      "kaffee"
     ]
   },
   {
@@ -180,6 +218,13 @@
         "alt": "Auditorium mit roten Sitzreihen und Bühne",
         "credit": "SR Engineers and Consultants / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "technik",
+      "tontechnik",
+      "barrierefrei",
+      "parkplatz"
     ]
   },
   {
@@ -201,6 +246,11 @@
         "alt": "Fotostudio mit pinkem Hintergrund und gelbem Stuhl",
         "credit": "KOBU Agency / Unsplash"
       }
+    ],
+    "amenities": [
+      "wlan",
+      "kaffee",
+      "parkplatz"
     ]
   }
 ]

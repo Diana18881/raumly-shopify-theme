@@ -96,7 +96,8 @@
     "extras": "Add extras",
     "for_booking": "For",
     "per_guest": "per guest",
-    "total": "Total"
+    "total": "Total",
+    "amenities": "Amenities"
   },
   "collection": {
     "apply": "Apply filters",
