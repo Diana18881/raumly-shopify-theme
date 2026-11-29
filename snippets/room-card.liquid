@@ -1,0 +1,227 @@
+{% doc %}
+  Renders a room listing card (Figma component "Room Card").
+
+  Reads these product metafields (Settings → Custom data → Products):
+  custom.district (single line text), custom.area (integer, m²),
+  custom.capacity (integer, people), custom.price_unit (single line text, e.g. "Stunde").
+  Rating comes from the standard reviews.rating metafield if a reviews app sets it.
+  Badges come from product tags "beliebt"/"popular" and "neu"/"new".
+
+  @param {product} product - The room (product) to show
+  @param {string} [loading] - Image loading attribute, "lazy" (default) or "eager"
+  @param {string} [sizes] - Image sizes attribute
+
+  @example
+  {% render 'room-card', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign district = product.metafields.custom.district.value
+  assign area = product.metafields.custom.area.value
+  assign capacity = product.metafields.custom.capacity.value
+  assign price_unit = product.metafields.custom.price_unit.value
+  assign rating = product.metafields.reviews.rating.value.rating
+
+  assign tags = product.tags | join: ',' | downcase | split: ','
+  if tags contains 'beliebt' or tags contains 'popular'
+    assign badge_label = 'room.badge_popular' | t
+    assign badge_tone = 'highlight'
+  elsif tags contains 'neu' or tags contains 'new'
+    assign badge_label = 'room.badge_new' | t
+    assign badge_tone = 'accent'
+  endif
+
+  assign price = product.price_min | money_without_trailing_zeros
+%}
+
+<article class="room-card">
+  <div class="room-card__media">
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag:
+          loading: loading,
+          sizes: sizes,
+          widths: '360, 540, 720, 900',
+          class: 'room-card__image',
+          alt: product.featured_image.alt
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'room-card__image room-card__image--placeholder' }}
+    {%- endif -%}
+
+    {%- if badge_label -%}
+      <div class="room-card__badge">{% render 'badge', label: badge_label, tone: badge_tone %}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="room-card__body">
+    {%- if district != blank -%}
+      <p class="room-card__location text-small text-secondary">
+        {% render 'icon', name: 'pin', size: 16 %}
+        <span>{{ district }}</span>
+      </p>
+    {%- endif -%}
+
+    <h3 class="room-card__title h3">
+      <a href="{{ product.url }}" class="room-card__link">{{ product.title }}</a>
+    </h3>
+
+    {%- if area != blank or capacity != blank -%}
+      <ul class="room-card__meta text-small" role="list">
+        {%- if area != blank -%}
+          <li>{% render 'icon', name: 'area', size: 16 %} {{ 'room.area' | t: area: area }}</li>
+        {%- endif -%}
+        {%- if capacity != blank -%}
+          <li>{% render 'icon', name: 'users', size: 16 %} {{ 'room.capacity' | t: count: capacity }}</li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="room-card__footer">
+      <p class="room-card__price">
+        {%- if product.price_varies -%}
+          {{ 'room.from_price_html' | t: price: price }}
+        {%- else -%}
+          <strong>{{ price }}</strong>
+        {%- endif -%}
+        {%- if price_unit != blank -%}
+          <span class="text-small text-secondary">{{ 'room.per_unit' | t: unit: price_unit }}</span>
+        {%- endif -%}
+      </p>
+
+      {%- if rating != blank -%}
+        <p class="room-card__rating text-small">
+          {% render 'icon', name: 'star', size: 16 %}
+          <span aria-hidden="true">{{ rating | round: 1 }}</span>
+          <span class="visually-hidden">{{ 'room.rating_label' | t: rating: rating }}</span>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+
+{% stylesheet %}
+  .room-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.25);
+  }
+
+  .room-card__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background-color: var(--color-bg-muted);
+  }
+
+  .room-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .room-card__image--placeholder {
+    fill: var(--color-border-strong);
+  }
+
+  .room-card__badge {
+    position: absolute;
+    top: var(--space-16);
+    left: var(--space-16);
+  }
+
+  .room-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--space-12);
+    padding: var(--space-24);
+  }
+
+  .room-card__location,
+  .room-card__meta li,
+  .room-card__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .room-card__title {
+    margin: 0;
+  }
+
+  .room-card__link {
+    text-decoration: none;
+  }
+
+  .room-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .room-card__link:focus-visible {
+    outline: none;
+  }
+
+  .room-card:has(.room-card__link:focus-visible) {
+    outline: 2px solid var(--color-bg-accent);
+    outline-offset: 3px;
+  }
+
+  .room-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+
+  .room-card__meta .icon,
+  .room-card__location .icon {
+    color: var(--color-text-secondary);
+  }
+
+  .room-card__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .room-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin: 0;
+    font-weight: var(--font-body-weight-semibold);
+  }
+
+  .room-card__rating .icon {
+    color: var(--color-text-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .room-card {
+      transition: none;
+    }
+
+    .room-card:hover {
+      transform: none;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,38 @@
+{% doc %}
+  Renders a small status label (Figma component "Badge").
+
+  @param {string} label - Badge text
+  @param {string} [tone] - accent (default), highlight or neutral
+
+  @example
+  {% render 'badge', label: 'Neu', tone: 'accent' %}
+{% enddoc %}
+
+<span class="badge badge--{{ tone | default: 'accent' }}">{{ label }}</span>
+
+{% stylesheet %}
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: var(--font-body-weight-medium);
+    line-height: 1.2;
+  }
+
+  .badge--accent {
+    background-color: var(--color-bg-accent-subtle);
+    color: var(--color-text-accent);
+  }
+
+  .badge--highlight {
+    background-color: var(--color-bg-highlight);
+    color: var(--color-text-highlight);
+  }
+
+  .badge--neutral {
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+  }
+{% endstylesheet %}

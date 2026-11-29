@@ -37,6 +37,15 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "room": {
+    "area": "{{ area }} m²",
+    "badge_new": "New",
+    "badge_popular": "Popular",
+    "capacity": "up to {{ count }} people",
+    "from_price_html": "from <strong>{{ price }}</strong>",
+    "per_unit": "/ {{ unit }}",
+    "rating_label": "Rated {{ rating }} out of 5"
+  },
   "password": {
     "title": "This shop is private",
     "password": "Password",
