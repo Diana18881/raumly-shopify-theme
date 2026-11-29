@@ -24,6 +24,23 @@ A custom **Shopify Online Store 2.0 theme** for a fictional space-rental marketp
 | --- | --- | --- |
 | ![Catalog](docs/catalog.png) | ![Room page](docs/product.png) | ![Mobile](docs/mobile.png) |
 
+## Lighthouse (mobile, simulated slow 4G)
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home | 72–75 | 100 | 79 | 100 |
+| Room page | 88 | 100 | 79 | 100 |
+| Catalog | 84–89 | 100 | 79 | 100 |
+
+What moved the numbers:
+
+- **Room page LCP 8.9 s → 3.7 s**: the gallery had a scroll-reveal animation that kept the main photo at `opacity: 0` until JavaScript ran. LCP elements are now never hidden; above-the-fold motion uses `transform` only.
+- **Accessibility 97 → 100**: darker secondary text color (WCAG contrast), correct heading order on the catalog.
+- **SEO 92 → 100**: meta description fallback from translations.
+- Responsive `srcset` for the default hero photo, SVG favicon (removed a console 404).
+
+Remaining limits are outside the theme: Best Practices is capped by Shopify's own analytics/consent scripts (third-party cookies), and most main-thread time on mobile comes from Shopify's injected `perf-kit` script.
+
 ## Project structure
 
 ```
