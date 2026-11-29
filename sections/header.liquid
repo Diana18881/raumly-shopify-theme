@@ -9,16 +9,24 @@
       {%- endif -%}
     </a>
 
+    {%- capture menu_items -%}
+      <ul role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endcapture -%}
+
+    <nav class="site-header__nav site-header__nav--desktop" aria-label="{{ 'header.menu' | t }}">
+      {{ menu_items }}
+    </nav>
+
     <details class="site-header__menu-toggle">
       <summary aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu', size: 24 %}</summary>
-      <nav class="site-header__nav" aria-label="{{ 'header.menu' | t }}">
-        <ul role="list">
-          {%- for link in section.settings.menu.links -%}
-            <li>
-              <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
+      <nav class="site-header__nav site-header__nav--mobile" aria-label="{{ 'header.menu' | t }}">
+        {{ menu_items }}
       </nav>
     </details>
 
@@ -110,11 +118,11 @@
     line-height: 1;
   }
 
-  .site-header__menu-toggle {
+  .site-header__nav--desktop {
     flex: 1;
   }
 
-  .site-header__menu-toggle > summary {
+  .site-header__menu-toggle {
     display: none;
   }
 
@@ -208,7 +216,12 @@
       flex: 1;
     }
 
+    .site-header__nav--desktop {
+      display: none;
+    }
+
     .site-header__menu-toggle {
+      display: block;
       flex: 0;
       order: 0;
     }
