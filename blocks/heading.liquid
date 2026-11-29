@@ -1,0 +1,61 @@
+{% doc %}
+  Renders a heading or an eyebrow label using the theme's type scale.
+
+  @example
+  {% content_for 'block', type: 'heading', id: 'heading' %}
+{% enddoc %}
+
+{%- liquid
+  case block.settings.size
+    when 'eyebrow'
+      assign tag = 'p'
+    when 'display'
+      assign tag = 'h2'
+    else
+      assign tag = 'h2'
+  endcase
+-%}
+
+<{{ tag }} class="block-heading {{ block.settings.size }}" style="--block-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+  {{- block.settings.text -}}
+</{{ tag }}>
+
+{% stylesheet %}
+  .block-heading {
+    margin: 0;
+    text-align: var(--block-align, left);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Überschrift"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Style",
+      "options": [
+        { "value": "eyebrow", "label": "Eyebrow" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "display", "label": "Display" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "left"
+    }
+  ],
+  "presets": [{ "name": "Heading" }]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{% doc %}
+  Renders a call-to-action button using the shared button snippet.
+
+  @example
+  {% content_for 'block', type: 'button', id: 'button' %}
+{% enddoc %}
+
+<div class="block-button" {{ block.shopify_attributes }}>
+  {%- if block.settings.label != blank -%}
+    {% render 'button', label: block.settings.label, url: block.settings.link, style: block.settings.style, icon: block.settings.icon %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Mehr erfahren"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" },
+        { "value": "ghost", "label": "Ghost" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "icon",
+      "label": "Show arrow",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "Button" }]
+}
+{% endschema %}

@@ -84,6 +84,45 @@
     },
     "host_banner": {
       "type": "image-banner",
+      "blocks": {
+        "eyebrow": {
+          "type": "heading",
+          "settings": {
+            "text": "Für Gastgeber",
+            "size": "eyebrow",
+            "alignment": "left"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "text": "Ihr Raum steht oft leer? Verdienen Sie damit.",
+            "size": "h1",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "rich-text",
+          "settings": {
+            "text": "<p>Listen Sie Ihren Raum kostenlos. Sie bestimmen Preise und Verfügbarkeit — wir kümmern uns um Buchung und Zahlung.</p>",
+            "size": "text-large"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Raum anbieten",
+            "style": "primary",
+            "icon": true
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
       "settings": {}
     },
     "faq": {

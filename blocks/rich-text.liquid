@@ -1,0 +1,50 @@
+{% doc %}
+  Renders a paragraph of rich text.
+
+  @example
+  {% content_for 'block', type: 'rich-text', id: 'rich-text' %}
+{% enddoc %}
+
+<div class="block-rich-text {{ block.settings.size }}" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</div>
+
+{% stylesheet %}
+  .block-rich-text {
+    color: var(--block-text-color, var(--color-text-secondary));
+  }
+
+  .block-rich-text > :first-child {
+    margin-top: 0;
+  }
+
+  .block-rich-text > :last-child {
+    margin-bottom: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Beschreiben Sie hier Ihr Angebot.</p>"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "text-small", "label": "Small" },
+        { "value": "", "label": "Normal" },
+        { "value": "text-large", "label": "Large" }
+      ],
+      "default": "text-large"
+    }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}
