@@ -1,7 +1,7 @@
 {%- assign featured = section.settings.collection -%}
 
 <div class="featured-rooms section">
-  <div class="featured-rooms__header">
+  <div class="featured-rooms__header" data-animate>
     <div>
       <h2 class="h2">{{ section.settings.heading }}</h2>
       {%- if section.settings.subheading != blank -%}
@@ -14,7 +14,7 @@
   </div>
 
   {%- if section.settings.categories.size > 0 -%}
-    <nav class="featured-rooms__tabs" aria-label="{{ 'rooms.categories' | t }}">
+    <nav data-animate class="featured-rooms__tabs" aria-label="{{ 'rooms.categories' | t }}">
       {%- for category in section.settings.categories -%}
         {%- if featured and category.id == featured.id -%}
           {% render 'button', label: category.title, url: category.url, style: 'primary' %}
@@ -25,10 +25,10 @@
     </nav>
   {%- endif -%}
 
-  <ul class="featured-rooms__grid" role="list">
+  <ul class="featured-rooms__grid" role="list" data-animate-stagger>
     {%- if featured and featured.products_count > 0 -%}
       {%- for product in featured.products limit: section.settings.limit -%}
-        <li>
+        <li data-animate>
           {% render 'room-card', product: product, sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw' %}
         </li>
       {%- endfor -%}

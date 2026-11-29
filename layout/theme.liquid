@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
+    <script>document.documentElement.classList.add('js');</script>
+
     {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
 
@@ -21,5 +23,7 @@
     {% sections 'footer-group' %}
 
     {% section 'cart-drawer' %}
+
+    {% render 'scroll-animations' %}
   </body>
 </html>

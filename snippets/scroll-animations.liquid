@@ -1,0 +1,115 @@
+{% doc %}
+  Site-wide motion: reveal-on-scroll, staggered children, count-up numbers
+  and the compact sticky header. Rendered once in layout/theme.liquid.
+
+  Usage in markup:
+  - data-animate                 → element fades/slides in when it enters the viewport
+  - data-animate="zoom|left|right" → alternative entrance
+  - data-animate-stagger         → children with data-animate appear one after another
+  - data-count-to="312"          → number counts up when visible
+
+  @example
+  {% render 'scroll-animations' %}
+{% enddoc %}
+
+{% javascript %}
+  (() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const countUp = (el) => {
+      const target = parseFloat(el.dataset.countTo);
+      const decimals = (el.dataset.countTo.split('.')[1] || '').length;
+      const locale = document.documentElement.lang || 'de';
+      const format = (value) => value.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      if (reduceMotion) {
+        el.textContent = format(target);
+        return;
+      }
+      const start = performance.now();
+      const duration = 1400;
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = format(target * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const init = () => {
+      document.querySelectorAll('[data-animate-stagger]').forEach((group) => {
+        group.querySelectorAll('[data-animate]').forEach((child, index) => {
+          child.style.setProperty('--animate-delay', `${Math.min(index, 8) * 90}ms`);
+        });
+      });
+
+      const targets = document.querySelectorAll('[data-animate]:not(.is-visible), [data-count-to]:not([data-counted])');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.hasAttribute('data-animate')) el.classList.add('is-visible');
+          if (el.hasAttribute('data-count-to')) {
+            el.setAttribute('data-counted', '');
+            countUp(el);
+          }
+          observer.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+      targets.forEach((el) => observer.observe(el));
+    };
+
+    const header = document.querySelector('.site-header');
+    if (header) {
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    init();
+    document.addEventListener('shopify:section:load', init);
+  })();
+{% endjavascript %}
+
+{% stylesheet %}
+  .js [data-animate] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--animate-delay, 0ms),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--animate-delay, 0ms),
+      translate 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .js [data-animate='zoom'] {
+    transform: scale(0.94);
+  }
+
+  .js [data-animate='left'] {
+    transform: translateX(-36px);
+  }
+
+  .js [data-animate='right'] {
+    transform: translateX(36px);
+  }
+
+  .js [data-animate].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-animate] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+{% endstylesheet %}

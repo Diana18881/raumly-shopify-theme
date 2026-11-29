@@ -24,7 +24,7 @@
   </nav>
 
   <div class="product__layout">
-    <div class="product__gallery product__gallery--{{ images.size | at_most: 3 }}">
+    <product-gallery class="product__gallery product__gallery--{{ images.size | at_most: 3 }}" data-animate>
       {%- for media in images limit: 3 -%}
         {%- liquid
           assign image_loading = 'lazy'
@@ -32,7 +32,7 @@
             assign image_loading = 'eager'
           endif
         -%}
-        <div class="product__media">
+        <button type="button" class="product__media" data-gallery-open="{{ forloop.index0 }}" aria-label="{{ 'product.open_gallery' | t: index: forloop.index }}">
           {{
             media.preview_image
             | image_url: width: 1600
@@ -42,11 +42,38 @@
               widths: '600, 900, 1200, 1600',
               alt: media.alt
           }}
-        </div>
+          {%- if forloop.last and images.size > 3 -%}
+            <span class="product__more">{{ 'product.all_photos' | t: count: images.size }}</span>
+          {%- endif -%}
+        </button>
       {%- else -%}
         <div class="product__media">{{ 'image' | placeholder_svg_tag }}</div>
       {%- endfor -%}
-    </div>
+
+      {%- if images.size > 0 -%}
+        <dialog class="lightbox" aria-label="{{ product.title | escape }}">
+          <button type="button" class="lightbox__close" data-gallery-close aria-label="{{ 'product.close_gallery' | t }}">
+            {% render 'icon', name: 'close', size: 28 %}
+          </button>
+          <ul class="lightbox__track" role="list" data-gallery-track>
+            {%- for media in images -%}
+              <li class="lightbox__slide">
+                {{ media.preview_image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '800, 1400, 2000', alt: media.alt }}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if images.size > 1 -%}
+            <button type="button" class="lightbox__nav lightbox__nav--prev" data-gallery-prev aria-label="{{ 'product.previous' | t }}">
+              {% render 'icon', name: 'arrow-right', size: 24 %}
+            </button>
+            <button type="button" class="lightbox__nav lightbox__nav--next" data-gallery-next aria-label="{{ 'product.next' | t }}">
+              {% render 'icon', name: 'arrow-right', size: 24 %}
+            </button>
+          {%- endif -%}
+          <p class="lightbox__counter text-small" aria-live="polite" data-gallery-counter></p>
+        </dialog>
+      {%- endif -%}
+    </product-gallery>
 
     <div class="product__info">
       {%- if district != blank -%}
@@ -193,6 +220,50 @@
   }
 
   if (!customElements.get('booking-form')) customElements.define('booking-form', BookingForm);
+
+  class ProductGallery extends HTMLElement {
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog');
+      if (!this.dialog) return;
+      this.track = this.querySelector('[data-gallery-track]');
+      this.slides = [...this.track.children];
+      this.counter = this.querySelector('[data-gallery-counter]');
+      this.querySelectorAll('[data-gallery-open]').forEach((button) => {
+        button.addEventListener('click', () => this.open(Number(button.dataset.galleryOpen), button));
+      });
+      this.querySelector('[data-gallery-close]').addEventListener('click', () => this.dialog.close());
+      this.querySelector('[data-gallery-prev]')?.addEventListener('click', () => this.go(this.index - 1));
+      this.querySelector('[data-gallery-next]')?.addEventListener('click', () => this.go(this.index + 1));
+      this.dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') this.go(this.index - 1);
+        if (event.key === 'ArrowRight') this.go(this.index + 1);
+      });
+      this.dialog.addEventListener('close', () => this.opener?.focus());
+      this.track.addEventListener('scroll', () => {
+        const index = Math.round(this.track.scrollLeft / this.track.clientWidth);
+        if (index !== this.index) this.setIndex(index);
+      }, { passive: true });
+    }
+
+    open(index, opener) {
+      this.opener = opener;
+      this.dialog.showModal();
+      this.go(index, 'instant');
+    }
+
+    go(index, behavior = 'smooth') {
+      const next = (index + this.slides.length) % this.slides.length;
+      this.track.scrollTo({ left: next * this.track.clientWidth, behavior });
+      this.setIndex(next);
+    }
+
+    setIndex(index) {
+      this.index = index;
+      this.counter.textContent = `${index + 1} / ${this.slides.length}`;
+    }
+  }
+
+  if (!customElements.get('product-gallery')) customElements.define('product-gallery', ProductGallery);
 {% endjavascript %}
 
 {% stylesheet %}
@@ -235,6 +306,131 @@
     aspect-ratio: 3 / 2;
     border-radius: var(--radius-lg);
     background-color: var(--color-bg-muted);
+  }
+
+  .product__media {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .product__media img {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .product__media:hover img {
+    transform: scale(1.05);
+  }
+
+  .product__more {
+    position: absolute;
+    z-index: 1;
+    right: var(--space-16);
+    bottom: var(--space-16);
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    font-weight: var(--font-body-weight-semibold);
+    font-size: 0.875rem;
+  }
+
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgb(10 12 14 / 0.94);
+    color: #fff;
+  }
+
+  .lightbox[open] {
+    animation: lightbox-in 0.3s ease-out;
+  }
+
+  @keyframes lightbox-in {
+    from { opacity: 0; }
+  }
+
+  .lightbox__track {
+    display: flex;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .lightbox__slide {
+    display: grid;
+    place-items: center;
+    flex: 0 0 100%;
+    padding: var(--space-64) var(--space-16);
+    scroll-snap-align: center;
+  }
+
+  .lightbox__slide img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-md);
+    object-fit: contain;
+  }
+
+  .lightbox__close,
+  .lightbox__nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 0.12);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background-color: rgb(255 255 255 / 0.25);
+  }
+
+  .lightbox__close {
+    top: var(--space-16);
+    right: var(--space-16);
+  }
+
+  .lightbox__nav {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .lightbox__nav--prev {
+    left: var(--space-16);
+    rotate: 180deg;
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-16);
+  }
+
+  .lightbox__counter {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-24);
+    translate: -50% 0;
+    margin: 0;
+    opacity: 0.8;
   }
 
   .product__media img,

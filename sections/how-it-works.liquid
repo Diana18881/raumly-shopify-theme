@@ -1,15 +1,15 @@
 <div class="how-it-works section section--muted full-width">
   <div class="how-it-works__inner">
-    <header class="how-it-works__header">
+    <header class="how-it-works__header" data-animate>
       {%- if section.settings.eyebrow != blank -%}
         <p class="eyebrow">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
       <h2 class="h1">{{ section.settings.heading }}</h2>
     </header>
 
-    <ol class="how-it-works__steps" role="list">
+    <ol class="how-it-works__steps" role="list" data-animate-stagger>
       {%- for block in section.blocks -%}
-        <li class="how-it-works__step" {{ block.shopify_attributes }}>
+        <li class="how-it-works__step" data-animate {{ block.shopify_attributes }}>
           <div class="how-it-works__top">
             <span class="how-it-works__icon">{% render 'icon', name: block.settings.icon, size: 24 %}</span>
             <span class="how-it-works__number h2" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
@@ -53,6 +53,17 @@
     border-radius: var(--radius-lg);
   }
 
+  .how-it-works__step:hover {
+    translate: 0 -6px;
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.25);
+  }
+
+  .how-it-works__step:hover .how-it-works__icon {
+    background-color: var(--color-bg-accent);
+    color: var(--color-text-inverse);
+    transform: rotate(-6deg);
+  }
+
   .how-it-works__top {
     display: flex;
     align-items: center;
@@ -67,6 +78,7 @@
     border-radius: var(--radius-md);
     background-color: var(--color-bg-accent-subtle);
     color: var(--color-text-accent);
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
   }
 
   .how-it-works__number {

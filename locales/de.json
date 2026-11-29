@@ -83,6 +83,22 @@
     "date": "Datum",
     "guests": "Personen",
     "home": "Start",
-    "start_time": "Startzeit"
+    "start_time": "Startzeit",
+    "all_photos": "Alle Fotos ({{ count }})",
+    "close_gallery": "Galerie schließen",
+    "next": "Nächstes Foto",
+    "open_gallery": "Foto {{ index }} im Vollbild öffnen",
+    "previous": "Vorheriges Foto"
+  },
+  "collection": {
+    "apply": "Filter anwenden",
+    "clear": "Alle zurücksetzen",
+    "count": "{{ count }} Räume",
+    "empty": "Keine Räume passen zu diesen Filtern.",
+    "filters": "Filter",
+    "pagination": "Seitennavigation",
+    "price_from": "Mindestpreis",
+    "price_to": "Höchstpreis",
+    "sort": "Sortieren nach"
   }
 }

@@ -3,29 +3,83 @@
     "hero": {
       "type": "hero",
       "blocks": {
-        "trust_rating": { "type": "trust_item", "settings": { "icon": "star", "text": "4,9 aus 2.300 Bewertungen" } },
-        "trust_cancel": { "type": "trust_item", "settings": { "icon": "check", "text": "Kostenlos stornieren bis 48 h" } },
-        "trust_confirm": { "type": "trust_item", "settings": { "icon": "check", "text": "Sofort bestätigt" } }
+        "trust_rating": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "star",
+            "text": "4,9 aus 2.300 Bewertungen"
+          }
+        },
+        "trust_cancel": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "text": "Kostenlos stornieren bis 48 h"
+          }
+        },
+        "trust_confirm": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "text": "Sofort bestätigt"
+          }
+        }
       },
-      "block_order": ["trust_rating", "trust_cancel", "trust_confirm"],
+      "block_order": [
+        "trust_rating",
+        "trust_cancel",
+        "trust_confirm"
+      ],
       "settings": {}
     },
     "featured_rooms": {
       "type": "featured-rooms",
       "settings": {
         "collection": "alle-raeume",
-        "categories": ["alle-raeume", "meetingraeume", "event-locations", "fotostudios", "coworking", "lofts"],
+        "categories": [
+          "alle-raeume",
+          "meetingraeume",
+          "event-locations",
+          "fotostudios",
+          "coworking",
+          "lofts"
+        ],
         "limit": 6
       }
     },
     "how_it_works": {
       "type": "how-it-works",
       "blocks": {
-        "step_find": { "type": "step", "settings": { "icon": "search", "title": "Raum finden", "text": "<p>Filtern Sie nach Ort, Größe, Ausstattung und Preis. Echte Fotos, ehrliche Bewertungen.</p>" } },
-        "step_date": { "type": "step", "settings": { "icon": "calendar", "title": "Termin wählen", "text": "<p>Wählen Sie Datum und Dauer — stundenweise, tageweise oder für ganze Monate.</p>" } },
-        "step_book": { "type": "step", "settings": { "icon": "check", "title": "Sicher buchen", "text": "<p>Bezahlen Sie online und erhalten Sie sofort die Bestätigung mit allen Zugangsinfos.</p>" } }
+        "step_find": {
+          "type": "step",
+          "settings": {
+            "icon": "search",
+            "title": "Raum finden",
+            "text": "<p>Filtern Sie nach Ort, Größe, Ausstattung und Preis. Echte Fotos, ehrliche Bewertungen.</p>"
+          }
+        },
+        "step_date": {
+          "type": "step",
+          "settings": {
+            "icon": "calendar",
+            "title": "Termin wählen",
+            "text": "<p>Wählen Sie Datum und Dauer — stundenweise, tageweise oder für ganze Monate.</p>"
+          }
+        },
+        "step_book": {
+          "type": "step",
+          "settings": {
+            "icon": "check",
+            "title": "Sicher buchen",
+            "text": "<p>Bezahlen Sie online und erhalten Sie sofort die Bestätigung mit allen Zugangsinfos.</p>"
+          }
+        }
       },
-      "block_order": ["step_find", "step_date", "step_book"],
+      "block_order": [
+        "step_find",
+        "step_date",
+        "step_book"
+      ],
       "settings": {}
     },
     "host_banner": {
@@ -35,14 +89,158 @@
     "faq": {
       "type": "faq",
       "blocks": {
-        "q_cancel": { "type": "question", "settings": { "question": "Kann ich kostenlos stornieren?", "answer": "<p>Ja — bis 48 Stunden vor Beginn erstatten wir den vollen Betrag. Danach gelten die Bedingungen des Gastgebers.</p>" } },
-        "q_access": { "type": "question", "settings": { "question": "Wie erhalte ich Zugang zum Raum?", "answer": "<p>Nach der Buchung erhalten Sie per E-Mail die Adresse, den Ansprechpartner und den Zugangscode.</p>" } },
-        "q_equipment": { "type": "question", "settings": { "question": "Ist Ausstattung wie Beamer und WLAN inklusive?", "answer": "<p>Die Ausstattung steht bei jedem Raum unter „Ausstattung“. WLAN ist überall inklusive.</p>" } },
-        "q_invoice": { "type": "question", "settings": { "question": "Kann ich eine Rechnung für mein Unternehmen bekommen?", "answer": "<p>Ja, geben Sie an der Kasse Ihre Firmenangaben ein — die Rechnung kommt automatisch per E-Mail.</p>" } }
+        "q_cancel": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich kostenlos stornieren?",
+            "answer": "<p>Ja — bis 48 Stunden vor Beginn erstatten wir den vollen Betrag. Danach gelten die Bedingungen des Gastgebers.</p>"
+          }
+        },
+        "q_access": {
+          "type": "question",
+          "settings": {
+            "question": "Wie erhalte ich Zugang zum Raum?",
+            "answer": "<p>Nach der Buchung erhalten Sie per E-Mail die Adresse, den Ansprechpartner und den Zugangscode.</p>"
+          }
+        },
+        "q_equipment": {
+          "type": "question",
+          "settings": {
+            "question": "Ist Ausstattung wie Beamer und WLAN inklusive?",
+            "answer": "<p>Die Ausstattung steht bei jedem Raum unter „Ausstattung“. WLAN ist überall inklusive.</p>"
+          }
+        },
+        "q_invoice": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich eine Rechnung für mein Unternehmen bekommen?",
+            "answer": "<p>Ja, geben Sie an der Kasse Ihre Firmenangaben ein — die Rechnung kommt automatisch per E-Mail.</p>"
+          }
+        }
       },
-      "block_order": ["q_cancel", "q_access", "q_equipment", "q_invoice"],
+      "block_order": [
+        "q_cancel",
+        "q_access",
+        "q_equipment",
+        "q_invoice"
+      ],
       "settings": {}
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m0": {
+          "type": "item",
+          "settings": {
+            "text": "Meetings"
+          }
+        },
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Workshops"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Fotoshootings"
+          }
+        },
+        "m3": {
+          "type": "item",
+          "settings": {
+            "text": "Konferenzen"
+          }
+        },
+        "m4": {
+          "type": "item",
+          "settings": {
+            "text": "Team-Events"
+          }
+        },
+        "m5": {
+          "type": "item",
+          "settings": {
+            "text": "Coworking"
+          }
+        }
+      },
+      "block_order": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "settings": {
+        "speed": 35
+      }
+    },
+    "stats": {
+      "type": "stats-band",
+      "blocks": {
+        "s0": {
+          "type": "stat",
+          "settings": {
+            "number": "312",
+            "suffix": "+",
+            "label": "Räume in Berlin"
+          }
+        },
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "number": "4.9",
+            "suffix": "★",
+            "label": "Durchschnittliche Bewertung"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "number": "12",
+            "suffix": "",
+            "label": "Bezirke"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "number": "48",
+            "suffix": " h",
+            "label": "Kostenlos stornieren"
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "Räume für jeden Anlass — mitten in Berlin."
+      }
+    },
+    "gallery": {
+      "type": "gallery-mosaic",
+      "settings": {
+        "collection": "alle-raeume",
+        "eyebrow": "Inspiration",
+        "heading": "Entdecken Sie unsere Räume"
+      }
     }
   },
-  "order": ["hero", "featured_rooms", "how_it_works", "host_banner", "faq"]
+  "order": [
+    "hero",
+    "marquee",
+    "featured_rooms",
+    "stats",
+    "how_it_works",
+    "gallery",
+    "host_banner",
+    "faq"
+  ]
 }

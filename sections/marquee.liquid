@@ -1,0 +1,123 @@
+{%- capture marquee_items -%}
+  {%- for block in section.blocks -%}
+    <li class="marquee__item" {{ block.shopify_attributes }}>
+      <span>{{ block.settings.text }}</span>
+      <span class="marquee__dot" aria-hidden="true"></span>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="marquee full-width" style="--marquee-duration: {{ section.settings.speed }}s;">
+  <div class="marquee__track">
+    <ul class="marquee__list" role="list">{{ marquee_items }}</ul>
+    <ul class="marquee__list" role="list" aria-hidden="true">{{ marquee_items }}</ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .marquee {
+    overflow: hidden;
+    padding-block: var(--space-24);
+    border-block: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__list {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-32);
+    padding-right: var(--space-32);
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    white-space: nowrap;
+  }
+
+  .marquee__item:nth-child(even) {
+    color: var(--color-text-accent);
+    font-style: italic;
+  }
+
+  .marquee__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-text-highlight);
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Duration of one loop (seconds)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 35
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Meetings"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Meetings" } },
+        { "type": "item", "settings": { "text": "Workshops" } },
+        { "type": "item", "settings": { "text": "Fotoshootings" } },
+        { "type": "item", "settings": { "text": "Konferenzen" } },
+        { "type": "item", "settings": { "text": "Team-Events" } },
+        { "type": "item", "settings": { "text": "Coworking" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

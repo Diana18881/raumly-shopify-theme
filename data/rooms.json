@@ -3,7 +3,9 @@
     "handle": "loft-studio-dachterrasse",
     "title": "Loft-Studio mit Dachterrasse",
     "type": "Loft",
-    "tags": ["beliebt"],
+    "tags": [
+      "beliebt"
+    ],
     "district": "Berlin · Kreuzberg",
     "area": 85,
     "capacity": 30,
@@ -11,14 +13,30 @@
     "basePrice": 45,
     "description": "<p>Heller Industrie-Loft mit Galerie und eigener Dachterrasse. Ideal für Workshops, Team-Events und Produktpräsentationen.</p><ul><li>WLAN und 75\" Bildschirm</li><li>Voll ausgestattete Küche</li><li>Dachterrasse mit Blick über Kreuzberg</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?w=1600&q=80&fm=jpg", "alt": "Industrie-Loft mit Ledersofa und Galerie", "credit": "Aaron Huber / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?w=1600&q=80&fm=jpg",
+        "alt": "Industrie-Loft mit Ledersofa und Galerie",
+        "credit": "Aaron Huber / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1668438712649-ffd85f756de5?w=1600&q=80&fm=jpg",
+        "alt": "Helle Galerie mit Küche und Treppe",
+        "credit": "Lotus Design N Print / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1662379940109-1026a0dcfe95?w=1600&q=80&fm=jpg",
+        "alt": "Leseecke mit Bücherwand und Leiter",
+        "credit": "Tim Wildsmith / Unsplash"
+      }
     ]
   },
   {
     "handle": "meetingraum-atelier",
     "title": "Meetingraum „Atelier“",
     "type": "Meetingraum",
-    "tags": ["neu"],
+    "tags": [
+      "neu"
+    ],
     "district": "Berlin · Mitte",
     "area": 32,
     "capacity": 12,
@@ -26,15 +44,25 @@
     "basePrice": 29,
     "description": "<p>Ruhiger Meetingraum mit großem Holztisch und Tageslicht — perfekt für Workshops und Kundentermine.</p><ul><li>WLAN, Beamer und Whiteboard</li><li>Kaffee und Wasser inklusive</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1600&q=80&fm=jpg", "alt": "Meetingraum mit ovalem Holztisch", "credit": "Benjamin Child / Unsplash" },
-      { "url": "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=1600&q=80&fm=jpg", "alt": "Arbeitsplätze mit Bildschirmen", "credit": "Annie Spratt / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1600&q=80&fm=jpg",
+        "alt": "Meetingraum mit ovalem Holztisch",
+        "credit": "Benjamin Child / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=1600&q=80&fm=jpg",
+        "alt": "Arbeitsplätze mit Bildschirmen",
+        "credit": "Annie Spratt / Unsplash"
+      }
     ]
   },
   {
     "handle": "fotostudio-weissraum",
     "title": "Fotostudio Weißraum",
     "type": "Fotostudio",
-    "tags": ["beliebt"],
+    "tags": [
+      "beliebt"
+    ],
     "district": "Berlin · Neukölln",
     "area": 120,
     "capacity": 15,
@@ -42,8 +70,21 @@
     "basePrice": 39,
     "description": "<p>Großes Tageslicht-Studio mit Hohlkehle, Blitzanlage und Make-up-Bereich.</p><ul><li>Hohlkehle 6 × 4 m</li><li>Profoto-Blitzanlage inklusive</li><li>Umkleide und Make-up-Platz</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1768818928341-3b31b8965c6d?w=1600&q=80&fm=jpg", "alt": "Fotostudio mit Lichtequipment", "credit": "Vadim Yefremov / Unsplash" },
-      { "url": "https://images.unsplash.com/photo-1786325492063-8967ed6ad88d?w=1600&q=80&fm=jpg", "alt": "Studio mit Betonwänden und Regiestuhl", "credit": "Neon Wang / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1768818928341-3b31b8965c6d?w=1600&q=80&fm=jpg",
+        "alt": "Fotostudio mit Lichtequipment",
+        "credit": "Vadim Yefremov / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1786325492063-8967ed6ad88d?w=1600&q=80&fm=jpg",
+        "alt": "Studio mit Betonwänden und Regiestuhl",
+        "credit": "Neon Wang / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1795162197356-f504780a7844?w=1600&q=80&fm=jpg",
+        "alt": "Großes Studio mit weißem Hintergrund und Lichtrigs",
+        "credit": "National Asian Culture Center / Unsplash"
+      }
     ]
   },
   {
@@ -58,14 +99,25 @@
     "basePrice": 890,
     "description": "<p>Festsaal mit Kristallleuchtern für Hochzeiten, Galas und Konferenzen.</p><ul><li>Bühne und Tonanlage</li><li>Catering-Küche</li><li>Barrierefreier Zugang</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1791791759125-921a90203790?w=1600&q=80&fm=jpg", "alt": "Festsaal mit Kristallleuchtern", "credit": "Lalit Jakhar / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1791791759125-921a90203790?w=1600&q=80&fm=jpg",
+        "alt": "Festsaal mit Kristallleuchtern",
+        "credit": "Lalit Jakhar / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1764471444363-e6dc0f9773bc?w=1600&q=80&fm=jpg",
+        "alt": "Stuhlreihen für Konferenzbestuhlung",
+        "credit": "Wesley Tingey / Unsplash"
+      }
     ]
   },
   {
     "handle": "skyline-boardroom",
     "title": "Skyline Boardroom",
     "type": "Meetingraum",
-    "tags": ["neu"],
+    "tags": [
+      "neu"
+    ],
     "district": "Berlin · Friedrichshain",
     "area": 48,
     "capacity": 16,
@@ -73,7 +125,16 @@
     "basePrice": 59,
     "description": "<p>Boardroom im 14. Stock mit Panoramablick — für Vorstandssitzungen und Pitches mit Wow-Effekt.</p><ul><li>Videokonferenz-System</li><li>Getränke-Service</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1779700210487-a01758a3c55a?w=1600&q=80&fm=jpg", "alt": "Konferenzraum mit Panoramablick bei Sonnenuntergang", "credit": "Pavel Gromov / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1779700210487-a01758a3c55a?w=1600&q=80&fm=jpg",
+        "alt": "Konferenzraum mit Panoramablick bei Sonnenuntergang",
+        "credit": "Pavel Gromov / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1764810815228-b7f9432eec5c?w=1600&q=80&fm=jpg",
+        "alt": "Konferenzraum mit ovalem Tisch und Bildschirm",
+        "credit": "john renzzel / Unsplash"
+      }
     ]
   },
   {
@@ -88,7 +149,58 @@
     "basePrice": 190,
     "description": "<p>Gemütliche Lounge mit viel Grün und warmem Licht — für Team-Tage, Offsites und kreatives Arbeiten.</p><ul><li>Flexible Sitzbereiche</li><li>Kaffee-Flatrate</li></ul>",
     "images": [
-      { "url": "https://images.unsplash.com/photo-1759301495186-d3787210df5b?w=1600&q=80&fm=jpg", "alt": "Lounge mit Pflanzen und warmem Licht", "credit": "Nimal Mathew / Unsplash" }
+      {
+        "url": "https://images.unsplash.com/photo-1759301495186-d3787210df5b?w=1600&q=80&fm=jpg",
+        "alt": "Lounge mit Pflanzen und warmem Licht",
+        "credit": "Nimal Mathew / Unsplash"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1772723822651-d2161754d61b?w=1600&q=80&fm=jpg",
+        "alt": "Coworking-Bereich mit Pflanzen und Kunst",
+        "credit": "T / Unsplash"
+      }
+    ]
+  },
+  {
+    "handle": "auditorium-buehne",
+    "title": "Auditorium „Bühne“",
+    "type": "Event-Location",
+    "tags": [
+      "neu"
+    ],
+    "district": "Berlin · Mitte",
+    "area": 400,
+    "capacity": 250,
+    "unit": "Tag",
+    "basePrice": 1490,
+    "description": "<p>Modernes Auditorium mit ansteigenden Sitzreihen und Bühne — für Konferenzen, Keynotes und Premieren.</p><ul><li>Profi-Licht und Tontechnik</li><li>Livestream-fähig</li><li>Foyer für Empfang und Catering</li></ul>",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1759477274012-263d469f0e16?w=1600&q=80&fm=jpg",
+        "alt": "Auditorium mit roten Sitzreihen und Bühne",
+        "credit": "SR Engineers and Consultants / Unsplash"
+      }
+    ]
+  },
+  {
+    "handle": "farbstudio-rosa",
+    "title": "Farbstudio „Rosa“",
+    "type": "Fotostudio",
+    "tags": [
+      "neu"
+    ],
+    "district": "Berlin · Wedding",
+    "area": 60,
+    "capacity": 8,
+    "unit": "Stunde",
+    "basePrice": 32,
+    "description": "<p>Kompaktes Studio mit farbigen Hintergründen und Softboxen — ideal für Portraits, Produktfotos und Social-Media-Content.</p><ul><li>6 Farbhintergründe</li><li>2 Softboxen und Dauerlicht</li></ul>",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1647427854253-b92bb40c9330?w=1600&q=80&fm=jpg",
+        "alt": "Fotostudio mit pinkem Hintergrund und gelbem Stuhl",
+        "credit": "KOBU Agency / Unsplash"
+      }
     ]
   }
 ]

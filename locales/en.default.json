@@ -83,6 +83,22 @@
     "date": "Date",
     "guests": "Guests",
     "home": "Home",
-    "start_time": "Start time"
+    "start_time": "Start time",
+    "all_photos": "All photos ({{ count }})",
+    "close_gallery": "Close gallery",
+    "next": "Next photo",
+    "open_gallery": "Open photo {{ index }} in full screen",
+    "previous": "Previous photo"
+  },
+  "collection": {
+    "apply": "Apply filters",
+    "clear": "Clear all",
+    "count": "{{ count }} rooms",
+    "empty": "No rooms match these filters.",
+    "filters": "Filters",
+    "pagination": "Pagination",
+    "price_from": "Minimum price",
+    "price_to": "Maximum price",
+    "sort": "Sort by"
   }
 }

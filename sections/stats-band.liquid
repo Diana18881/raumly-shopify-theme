@@ -1,0 +1,165 @@
+<div class="stats-band full-width">
+  <div class="stats-band__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="stats-band__heading h2" data-animate>{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <dl class="stats-band__list" data-animate-stagger>
+      {%- for block in section.blocks -%}
+        <div class="stats-band__item" data-animate {{ block.shopify_attributes }}>
+          <dt class="stats-band__label">{{ block.settings.label }}</dt>
+          <dd class="stats-band__value">
+            <span data-count-to="{{ block.settings.number }}">{{ block.settings.number }}</span>
+            {%- if block.settings.suffix != blank -%}
+              <span class="stats-band__suffix">{{ block.settings.suffix }}</span>
+            {%- endif -%}
+          </dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </div>
+</div>
+
+{% stylesheet %}
+  .stats-band {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-96);
+    background-color: var(--color-bg-accent);
+    color: var(--color-text-inverse);
+  }
+
+  .stats-band::before,
+  .stats-band::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 0.06);
+    animation: stats-drift 14s ease-in-out infinite alternate;
+  }
+
+  .stats-band::before {
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    right: -100px;
+  }
+
+  .stats-band::after {
+    width: 260px;
+    height: 260px;
+    bottom: -140px;
+    left: 8%;
+    animation-delay: -6s;
+  }
+
+  @keyframes stats-drift {
+    to {
+      transform: translate(-40px, 30px) scale(1.08);
+    }
+  }
+
+  .stats-band__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-48);
+    width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+    margin-inline: auto;
+  }
+
+  .stats-band__heading {
+    max-width: 28ch;
+  }
+
+  .stats-band__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-32);
+    margin: 0;
+  }
+
+  .stats-band__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-8);
+    padding-top: var(--space-24);
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .stats-band__label {
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .stats-band__value {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight);
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-band__suffix {
+    color: var(--color-bg-highlight);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stats-band::before,
+    .stats-band::after {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Stats band",
+  "tag": "section",
+  "class": "section-stats-band",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Räume für jeden Anlass — mitten in Berlin."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number (digits only, use a dot for decimals)",
+          "default": "312"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Räume in Berlin"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats band",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "312", "suffix": "+", "label": "Räume in Berlin" } },
+        { "type": "stat", "settings": { "number": "4.9", "suffix": "★", "label": "Durchschnittliche Bewertung" } },
+        { "type": "stat", "settings": { "number": "12", "suffix": "", "label": "Bezirke" } },
+        { "type": "stat", "settings": { "number": "48", "suffix": " h", "label": "Kostenlos stornieren" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

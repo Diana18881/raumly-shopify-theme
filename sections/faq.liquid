@@ -1,5 +1,5 @@
 <div class="faq section">
-  <header class="faq__header">
+  <header class="faq__header" data-animate="left">
     {%- if section.settings.eyebrow != blank -%}
       <p class="eyebrow">{{ section.settings.eyebrow }}</p>
     {%- endif -%}
@@ -9,9 +9,9 @@
     {%- endif -%}
   </header>
 
-  <div class="faq__list">
+  <div class="faq__list" data-animate-stagger>
     {%- for block in section.blocks -%}
-      <details class="faq__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+      <details data-animate class="faq__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
         <summary class="faq__question h3">
           <span>{{ block.settings.question }}</span>
           {% render 'icon', name: 'chevron-down', size: 22 %}

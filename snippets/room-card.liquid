@@ -133,6 +133,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .room-card:hover .room-card__image {
+    transform: scale(1.07);
   }
 
   .room-card__image--placeholder {
@@ -223,7 +228,8 @@
       transition: none;
     }
 
-    .room-card:hover {
+    .room-card:hover,
+    .room-card:hover .room-card__image {
       transform: none;
     }
   }

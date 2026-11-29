@@ -130,7 +130,9 @@ for (const [handle, items] of Object.entries(menuItems)) {
 }
 
 // 6. German storefront language
-check('locale enable', run('locale-enable', {}, { mutation: true }).shopLocaleEnable);
+const enabled = run('locale-enable', {}, { mutation: true }).shopLocaleEnable;
+const alreadyEnabled = enabled.userErrors.every((e) => e.field?.includes('locale'));
+if (!alreadyEnabled) check('locale enable', enabled);
 check('locale publish', run('locale-publish', {}, { mutation: true }).shopLocaleUpdate);
 console.log('✓ German language published');
 
