@@ -92,7 +92,7 @@
         </ul>
       {%- endif -%}
 
-      <booking-form class="product__booking" data-section-id="{{ section.id }}">
+      <booking-form class="product__booking" data-section-id="{{ section.id }}" data-for-label="{{ 'product.for_booking' | t | escape }}">
         <p class="product__price" aria-live="polite">
           <span class="product__price-value" data-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
           <span class="text-secondary" data-price-label>{{ current_variant.title }}</span>
@@ -109,6 +109,7 @@
                     name="id"
                     value="{{ variant.id }}"
                     data-price="{{ variant.price | money_without_trailing_zeros | escape }}"
+                    data-price-cents="{{ variant.price }}"
                     data-title="{{ variant.title | escape }}"
                     {% if variant == current_variant %}checked{% endif %}
                     {% unless variant.available %}disabled{% endunless %}
@@ -121,6 +122,35 @@
               {%- endfor -%}
             </div>
           </fieldset>
+
+          {%- assign extras = section.settings.extras | where: 'available', true -%}
+          {%- if extras.size > 0 -%}
+            <fieldset class="product__fieldset product__extras">
+              <legend class="product__legend">{{ 'product.extras' | t }}</legend>
+              {%- for extra in extras -%}
+                {%- assign per_guest = false -%}
+                {%- if extra.tags contains 'pro-person' -%}{%- assign per_guest = true -%}{%- endif -%}
+                <label class="product__extra">
+                  <input
+                    type="checkbox"
+                    value="{{ extra.selected_or_first_available_variant.id }}"
+                    data-extra
+                    data-price-cents="{{ extra.price }}"
+                    data-per-guest="{{ per_guest }}"
+                  >
+                  <span class="product__extra-box" aria-hidden="true">{% render 'icon', name: 'check', size: 14 %}</span>
+                  <span class="product__extra-text">
+                    <strong>{{ extra.title }}</strong>
+                    <span class="text-small text-secondary">{{ extra.description | strip_html | truncatewords: 10 }}</span>
+                  </span>
+                  <span class="product__extra-price text-small">
+                    + {{ extra.price | money_without_trailing_zeros }}
+                    {%- if per_guest %} {{ 'product.per_guest' | t }}{% endif -%}
+                  </span>
+                </label>
+              {%- endfor -%}
+            </fieldset>
+          {%- endif -%}
 
           <div class="product__fields">
             <label class="product__field">
@@ -153,11 +183,23 @@
             </label>
           </div>
 
+          <p class="product__total" aria-live="polite">
+            <span>{{ 'product.total' | t }}</span>
+            <strong data-total>{{ current_variant.price | money_without_trailing_zeros }}</strong>
+          </p>
+
           <p class="product__error text-small" role="alert" data-booking-error hidden></p>
 
           {% render 'button', label: section.settings.button_label, type: 'submit', class: 'product__submit', icon: true %}
           <p class="product__note text-small text-secondary">{{ 'product.availability_note' | t }}</p>
         {% endform %}
+        <div class="product__sticky" data-sticky-bar aria-hidden="true">
+          <div>
+            <strong class="product__sticky-title">{{ product.title }}</strong>
+            <span class="text-small text-secondary" data-sticky-price>{{ current_variant.price | money_without_trailing_zeros }} · {{ current_variant.title }}</span>
+          </div>
+          <button type="button" class="button button--primary" data-sticky-cta tabindex="-1">{{ section.settings.button_label }}</button>
+        </div>
       </booking-form>
 
       <div class="product__description">{{ product.description }}</div>
@@ -171,18 +213,70 @@
       this.form = this.querySelector('.product__form');
       this.error = this.querySelector('[data-booking-error]');
       this.submit = this.querySelector('[type="submit"]');
+      this.total = this.querySelector('[data-total]');
+      this.money = new Intl.NumberFormat(document.documentElement.lang || 'de', {
+        style: 'currency',
+        currency: window.Shopify?.currency?.active || 'EUR',
+        minimumFractionDigits: 0,
+      });
       this.form.addEventListener('change', (event) => {
         if (event.target.name === 'id') this.updateVariant(event.target);
+        this.updateTotal();
       });
+      this.form.addEventListener('input', () => this.updateTotal());
       this.form.addEventListener('submit', (event) => this.onSubmit(event));
+      this.initStickyBar();
+    }
+
+    get variantInput() {
+      return this.form.querySelector('input[name="id"]:checked');
+    }
+
+    get guests() {
+      const field = this.form.querySelector('input[type="number"][name^="properties"]');
+      return Math.max(1, parseInt(field?.value, 10) || 1);
+    }
+
+    get checkedExtras() {
+      return [...this.form.querySelectorAll('[data-extra]:checked')];
     }
 
     updateVariant(input) {
       this.querySelector('[data-price]').textContent = input.dataset.price;
       this.querySelector('[data-price-label]').textContent = input.dataset.title;
+      const sticky = this.querySelector('[data-sticky-price]');
+      if (sticky) sticky.textContent = `${input.dataset.price} · ${input.dataset.title}`;
       const url = new URL(window.location.href);
       url.searchParams.set('variant', input.value);
       window.history.replaceState({}, '', url);
+    }
+
+    updateTotal() {
+      let cents = Number(this.variantInput?.dataset.priceCents || 0);
+      this.checkedExtras.forEach((extra) => {
+        const quantity = extra.dataset.perGuest === 'true' ? this.guests : 1;
+        cents += Number(extra.dataset.priceCents) * quantity;
+      });
+      this.total.textContent = this.money.format(cents / 100);
+    }
+
+    buildItems() {
+      const data = new FormData(this.form);
+      const properties = {};
+      for (const [key, value] of data) {
+        const match = key.match(/^properties\[(.+)\]$/);
+        if (match && value) properties[match[1]] = value;
+      }
+      const roomTitle = document.querySelector('.product__info h1')?.textContent.trim();
+      const items = [{ id: Number(data.get('id')), quantity: 1, properties }];
+      this.checkedExtras.forEach((extra) => {
+        items.push({
+          id: Number(extra.value),
+          quantity: extra.dataset.perGuest === 'true' ? this.guests : 1,
+          properties: { [this.dataset.forLabel]: roomTitle },
+        });
+      });
+      return items;
     }
 
     async onSubmit(event) {
@@ -196,15 +290,15 @@
 
       this.error.hidden = true;
       this.submit.setAttribute('aria-disabled', 'true');
-      const body = new FormData(this.form);
-      body.append('sections', drawer.sectionId);
-      body.append('sections_url', window.location.pathname);
-
       try {
         const response = await fetch(`${window.Shopify.routes.root}cart/add.js`, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            items: this.buildItems(),
+            sections: drawer.sectionId,
+            sections_url: window.location.pathname,
+          }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || data.message);
@@ -216,6 +310,21 @@
       } finally {
         this.submit.removeAttribute('aria-disabled');
       }
+    }
+
+    initStickyBar() {
+      const bar = this.querySelector('[data-sticky-bar]');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      bar.querySelector('[data-sticky-cta]').addEventListener('click', () => {
+        this.form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        this.form.querySelector('input[type="date"]')?.focus({ preventScroll: true });
+      });
+      new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        bar.classList.toggle('is-visible', show);
+        bar.setAttribute('aria-hidden', String(!show));
+        bar.querySelector('[data-sticky-cta]').tabIndex = show ? 0 : -1;
+      }).observe(this.form);
     }
   }
 
@@ -601,6 +710,118 @@
     padding-left: 1.2em;
   }
 
+  .product__extras {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .product__extra {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    border: 1.5px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .product__extra input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .product__extra-box {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: 6px;
+    color: transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .product__extra:has(input:checked) {
+    border-color: var(--color-bg-accent);
+    background-color: var(--color-bg-accent-subtle);
+  }
+
+  .product__extra:has(input:checked) .product__extra-box {
+    border-color: var(--color-bg-accent);
+    background-color: var(--color-bg-accent);
+    color: var(--color-text-inverse);
+  }
+
+  .product__extra:has(input:focus-visible) {
+    outline: 2px solid var(--color-bg-accent);
+    outline-offset: 2px;
+  }
+
+  .product__extra-text {
+    display: grid;
+  }
+
+  .product__extra-price {
+    font-weight: var(--font-body-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .product__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: var(--space-12);
+    border-top: 1px dashed var(--color-border-strong);
+    font-size: 1.125rem;
+  }
+
+  .product__total strong {
+    font-family: var(--font-heading-family);
+    font-size: 1.5rem;
+  }
+
+  .product__sticky {
+    display: none;
+  }
+
+  @media (max-width: 989px) {
+    .product__sticky {
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-16);
+      padding: var(--space-12) var(--page-margin) calc(var(--space-12) + env(safe-area-inset-bottom));
+      background-color: var(--color-bg-surface);
+      border-top: 1px solid var(--color-border-default);
+      box-shadow: 0 -12px 30px -18px rgb(0 0 0 / 0.3);
+      transform: translateY(110%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .product__sticky.is-visible {
+      transform: none;
+    }
+
+    .product__sticky > div {
+      display: grid;
+      min-width: 0;
+    }
+
+    .product__sticky-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
   @media (max-width: 989px) {
     .product__layout {
       grid-template-columns: 1fr;
@@ -622,6 +843,12 @@
       "id": "button_label",
       "label": "Booking button label",
       "default": "Jetzt buchen"
+    },
+    {
+      "type": "product_list",
+      "id": "extras",
+      "label": "Bookable extras",
+      "limit": 6
     }
   ],
   "disabled_on": {

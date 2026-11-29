@@ -1,0 +1,30 @@
+[
+  {
+    "handle": "catering-paket",
+    "title": "Catering-Paket",
+    "price": 15,
+    "tags": ["pro-person"],
+    "description": "<p>Kaffee, Tee, Softdrinks, Snacks und frisches Obst — berechnet pro Person.</p>"
+  },
+  {
+    "handle": "technik-paket",
+    "title": "Technik-Paket",
+    "price": 25,
+    "tags": [],
+    "description": "<p>Beamer oder 4K-Bildschirm, Konferenzkamera und zwei Funkmikrofone.</p>"
+  },
+  {
+    "handle": "moderationskoffer",
+    "title": "Moderationskoffer",
+    "price": 12,
+    "tags": [],
+    "description": "<p>Flipchart, zwei Pinnwände, Marker und Moderationskarten.</p>"
+  },
+  {
+    "handle": "endreinigung",
+    "title": "Endreinigung",
+    "price": 30,
+    "tags": [],
+    "description": "<p>Professionelle Reinigung nach Ihrer Veranstaltung — Sie können einfach gehen.</p>"
+  }
+]

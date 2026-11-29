@@ -1,0 +1,122 @@
+{%- liquid
+  assign limit = section.settings.limit
+  if recommendations.performed and recommendations.products_count > 0
+    assign rooms = recommendations.products
+  else
+    assign fallback_collection = product.collections | where: 'handle', 'alle-raeume' | first | default: product.collections.first
+    assign rooms = fallback_collection.products
+  endif
+-%}
+
+<product-recommendations
+  class="recommendations section"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent=related"
+>
+  {%- if rooms.size > 0 -%}
+    <header class="recommendations__header" data-animate>
+      <h2 class="h2">{{ section.settings.heading }}</h2>
+    </header>
+    <ul class="recommendations__grid" role="list" data-animate-stagger>
+      {%- assign shown = 0 -%}
+      {%- for room in rooms -%}
+        {%- if room.id == product.id or room.vendor != 'Raumly' -%}{%- continue -%}{%- endif -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+        <li data-animate>
+          {% render 'room-card', product: room, sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw' %}
+        </li>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</product-recommendations>
+
+{% javascript %}
+  class ProductRecommendations extends HTMLElement {
+    connectedCallback() {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        this.load();
+      }, { rootMargin: '0px 0px 400px 0px' });
+      observer.observe(this);
+    }
+
+    async load() {
+      try {
+        const response = await fetch(this.dataset.url);
+        const html = await response.text();
+        const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('product-recommendations');
+        if (fresh && fresh.querySelector('.recommendations__grid li')) {
+          this.innerHTML = fresh.innerHTML;
+          this.querySelectorAll('[data-animate]').forEach((el) => el.classList.add('is-visible'));
+        }
+      } catch (error) {
+        console.warn('Recommendations unavailable', error);
+      }
+    }
+  }
+
+  if (!customElements.get('product-recommendations')) customElements.define('product-recommendations', ProductRecommendations);
+{% endjavascript %}
+
+{% stylesheet %}
+  .recommendations {
+    display: grid;
+    gap: var(--space-32);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .recommendations__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 989px) {
+    .recommendations__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .recommendations__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Similar rooms",
+  "tag": "section",
+  "class": "section-recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ähnliche Räume"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Number of rooms",
+      "min": 3,
+      "max": 6,
+      "step": 3,
+      "default": 3
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [
+    {
+      "name": "Similar rooms"
+    }
+  ]
+}
+{% endschema %}

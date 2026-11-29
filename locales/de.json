@@ -75,7 +75,11 @@
     "placeholder": "Räume, Seiten oder Artikel suchen",
     "submit": "Suchen",
     "no_results_html": "Keine Ergebnisse für {{ terms }}",
-    "results_for_html": "{{ count }} Ergebnisse für {{ terms }}"
+    "results_for_html": "{{ count }} Ergebnisse für {{ terms }}",
+    "all_results": "Alle Ergebnisse für „{{ terms }}“",
+    "close": "Suche schließen",
+    "open": "Suche öffnen",
+    "rooms": "Räume"
   },
   "product": {
     "availability_note": "Die Verfügbarkeit wird nach der Buchung per E-Mail bestätigt.",
@@ -88,7 +92,11 @@
     "close_gallery": "Galerie schließen",
     "next": "Nächstes Foto",
     "open_gallery": "Foto {{ index }} im Vollbild öffnen",
-    "previous": "Vorheriges Foto"
+    "previous": "Vorheriges Foto",
+    "extras": "Extras hinzufügen",
+    "for_booking": "Für",
+    "per_guest": "pro Person",
+    "total": "Gesamt"
   },
   "collection": {
     "apply": "Filter anwenden",

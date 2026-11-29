@@ -92,6 +92,33 @@ for (const room of rooms) {
   console.log(`✓ room ${room.title}`);
 }
 
+// 3b. Bookable extras (separate vendor so they stay out of the room collections)
+const extras = JSON.parse(readFileSync(join(here, 'extras.json'), 'utf8'));
+for (const extra of extras) {
+  const res = run('product-set', {
+    identifier: { handle: extra.handle },
+    input: {
+      handle: extra.handle,
+      title: extra.title,
+      descriptionHtml: extra.description,
+      productType: 'Extra',
+      vendor: 'Raumly Extras',
+      tags: extra.tags,
+      status: 'ACTIVE',
+      productOptions: [{ name: 'Title', values: [{ name: 'Default Title' }] }],
+      variants: [{
+        optionValues: [{ optionName: 'Title', name: 'Default Title' }],
+        price: money(extra.price),
+        inventoryPolicy: 'CONTINUE',
+        inventoryItem: { requiresShipping: false, tracked: false },
+      }],
+    },
+  }, { mutation: true });
+  check(`extra ${extra.handle}`, res.productSet);
+  publish(res.productSet.product.id);
+  console.log(`✓ extra ${extra.title}`);
+}
+
 // 4. Smart collections
 const existing = new Map(run('collections').collections.nodes.map((c) => [c.handle, c.id]));
 const collections = [

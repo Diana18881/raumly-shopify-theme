@@ -31,6 +31,34 @@
     </details>
 
     <div class="site-header__actions">
+      <predictive-search class="site-header__search" data-section-id="predictive-search">
+        <button type="button" class="site-header__icon site-header__search-toggle" data-search-open aria-label="{{ 'search.open' | t }}">
+          {% render 'icon', name: 'search', size: 22 %}
+        </button>
+        <dialog class="search-modal" aria-label="{{ 'search.title' | t }}">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+            {% render 'icon', name: 'search', size: 22 %}
+            <label for="PredictiveSearchInput" class="visually-hidden">{{ 'search.title' | t }}</label>
+            <input
+              id="PredictiveSearchInput"
+              class="search-modal__input"
+              type="search"
+              name="q"
+              placeholder="{{ 'search.placeholder' | t }}"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="PredictiveResultsList"
+              aria-autocomplete="list"
+            >
+            <input type="hidden" name="type" value="product">
+            <button type="button" class="search-modal__close" data-search-close aria-label="{{ 'search.close' | t }}">
+              {% render 'icon', name: 'close', size: 22 %}
+            </button>
+          </form>
+          <div class="search-modal__results" data-search-results></div>
+        </dialog>
+      </predictive-search>
       {%- if localization.available_languages.size > 1 -%}
         {% form 'localization', class: 'site-header__locale' %}
           <label for="HeaderLanguage" class="visually-hidden">{{ 'header.language' | t }}</label>
@@ -60,6 +88,74 @@
 </header>
 
 {% javascript %}
+  class PredictiveSearch extends HTMLElement {
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog');
+      this.input = this.querySelector('input[type="search"]');
+      this.results = this.querySelector('[data-search-results]');
+      this.querySelector('[data-search-open]').addEventListener('click', () => this.open());
+      this.querySelector('[data-search-close]').addEventListener('click', () => this.dialog.close());
+      this.dialog.addEventListener('click', (event) => {
+        if (event.target === this.dialog) this.dialog.close();
+      });
+      this.input.addEventListener('input', () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.search(this.input.value.trim()), 250);
+      });
+      this.input.addEventListener('keydown', (event) => this.onKeydown(event));
+    }
+
+    open() {
+      this.dialog.showModal();
+      this.input.focus();
+    }
+
+    async search(terms) {
+      this.controller?.abort();
+      if (terms.length < 2) {
+        this.results.innerHTML = '';
+        this.input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      this.controller = new AbortController();
+      const params = new URLSearchParams({
+        q: terms,
+        'resources[type]': 'product',
+        'resources[limit]': '10',
+        section_id: this.dataset.sectionId,
+      });
+      try {
+        const response = await fetch(`${window.Shopify.routes.root}search/suggest?${params}`, { signal: this.controller.signal });
+        const html = await response.text();
+        const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-predictive-results]');
+        this.results.innerHTML = fresh ? fresh.outerHTML : '';
+        this.active = -1;
+        this.input.setAttribute('aria-expanded', String(Boolean(this.results.querySelector('[role="option"]'))));
+      } catch (error) {
+        if (error.name !== 'AbortError') console.warn('Predictive search failed', error);
+      }
+    }
+
+    onKeydown(event) {
+      const options = [...this.results.querySelectorAll('[role="option"]')];
+      if (!options.length || !['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) return;
+      if (event.key === 'Enter') {
+        if (this.active >= 0) {
+          event.preventDefault();
+          options[this.active].querySelector('a').click();
+        }
+        return;
+      }
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      this.active = (this.active + step + options.length) % options.length;
+      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === this.active)));
+      this.input.setAttribute('aria-activedescendant', options[this.active].id);
+    }
+  }
+
+  if (!customElements.get('predictive-search')) customElements.define('predictive-search', PredictiveSearch);
+
   document.querySelectorAll('[data-auto-submit]').forEach((select) => {
     select.addEventListener('change', () => select.form.submit());
   });
@@ -176,6 +272,69 @@
     background: transparent;
     font-size: 0.8125rem;
     font-weight: var(--font-body-weight-medium);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+  }
+
+  .site-header__search-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .search-modal {
+    width: min(680px, calc(100vw - var(--space-32)));
+    margin: 10vh auto auto;
+    padding: var(--space-16) var(--space-24) var(--space-24);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+  }
+
+  .search-modal[open] {
+    animation: search-modal-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .search-modal::backdrop {
+    background-color: rgb(20 24 29 / 0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  @keyframes search-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+    }
+  }
+
+  .search-modal__form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border-default);
+    color: var(--color-text-accent);
+  }
+
+  .search-modal__input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-8) 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 1.125rem;
+    outline: none;
+  }
+
+  .search-modal__close {
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--color-text-secondary);
     cursor: pointer;
   }

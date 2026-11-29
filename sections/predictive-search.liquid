@@ -1,0 +1,104 @@
+{%- assign rooms = predictive_search.resources.products | where: 'vendor', 'Raumly' -%}
+
+<div class="predictive-results" data-predictive-results>
+  {%- if predictive_search.performed -%}
+    {%- if rooms.size > 0 -%}
+      <p class="predictive-results__label text-small text-secondary">{{ 'search.rooms' | t }}</p>
+      <ul class="predictive-results__list" role="listbox" id="PredictiveResultsList">
+        {%- for room in rooms limit: 6 -%}
+          <li role="option" id="predictive-option-{{ forloop.index }}">
+            <a href="{{ room.url }}" class="predictive-results__item">
+              <span class="predictive-results__image">
+                {%- if room.featured_image -%}
+                  {{ room.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                {%- endif -%}
+              </span>
+              <span class="predictive-results__text">
+                <strong>{{ room.title }}</strong>
+                <span class="text-small text-secondary">{{ room.metafields.custom.district.value }}</span>
+              </span>
+              {%- assign room_price = room.price_min | money_without_trailing_zeros -%}
+              <span class="predictive-results__price text-small">
+                {{- 'room.from_price_html' | t: price: room_price -}}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <a class="predictive-results__all text-small" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">
+        {{ 'search.all_results' | t: terms: predictive_search.terms }}
+        {% render 'icon', name: 'arrow-right', size: 16 %}
+      </a>
+    {%- else -%}
+      <p class="predictive-results__empty text-secondary">{{ 'search.no_results_html' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .predictive-results__label {
+    margin: var(--space-16) 0 var(--space-8);
+  }
+
+  .predictive-results__list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .predictive-results__item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-8);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .predictive-results__item:hover,
+  [aria-selected='true'] > .predictive-results__item {
+    background-color: var(--color-bg-muted);
+  }
+
+  .predictive-results__image {
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-muted);
+  }
+
+  .predictive-results__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .predictive-results__text {
+    display: grid;
+  }
+
+  .predictive-results__all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-top: var(--space-16);
+    color: var(--color-text-accent);
+    font-weight: var(--font-body-weight-semibold);
+    text-decoration: none;
+  }
+
+  .predictive-results__empty {
+    padding: var(--space-24) 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

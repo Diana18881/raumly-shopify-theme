@@ -75,7 +75,11 @@
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "results_for_html": "{{ count }} results found for {{ terms }}",
+    "all_results": "All results for “{{ terms }}”",
+    "close": "Close search",
+    "open": "Open search",
+    "rooms": "Rooms"
   },
   "product": {
     "availability_note": "Availability is confirmed by email after booking.",
@@ -88,7 +92,11 @@
     "close_gallery": "Close gallery",
     "next": "Next photo",
     "open_gallery": "Open photo {{ index }} in full screen",
-    "previous": "Previous photo"
+    "previous": "Previous photo",
+    "extras": "Add extras",
+    "for_booking": "For",
+    "per_guest": "per guest",
+    "total": "Total"
   },
   "collection": {
     "apply": "Apply filters",
