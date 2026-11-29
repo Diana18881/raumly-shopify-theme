@@ -13,6 +13,8 @@
     "featured_rooms": {
       "type": "featured-rooms",
       "settings": {
+        "collection": "alle-raeume",
+        "categories": ["alle-raeume", "meetingraeume", "event-locations", "fotostudios", "coworking", "lofts"],
         "limit": 6
       }
     },

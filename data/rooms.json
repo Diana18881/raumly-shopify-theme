@@ -1,0 +1,94 @@
+[
+  {
+    "handle": "loft-studio-dachterrasse",
+    "title": "Loft-Studio mit Dachterrasse",
+    "type": "Loft",
+    "tags": ["beliebt"],
+    "district": "Berlin · Kreuzberg",
+    "area": 85,
+    "capacity": 30,
+    "unit": "Stunde",
+    "basePrice": 45,
+    "description": "<p>Heller Industrie-Loft mit Galerie und eigener Dachterrasse. Ideal für Workshops, Team-Events und Produktpräsentationen.</p><ul><li>WLAN und 75\" Bildschirm</li><li>Voll ausgestattete Küche</li><li>Dachterrasse mit Blick über Kreuzberg</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?w=1600&q=80&fm=jpg", "alt": "Industrie-Loft mit Ledersofa und Galerie", "credit": "Aaron Huber / Unsplash" }
+    ]
+  },
+  {
+    "handle": "meetingraum-atelier",
+    "title": "Meetingraum „Atelier“",
+    "type": "Meetingraum",
+    "tags": ["neu"],
+    "district": "Berlin · Mitte",
+    "area": 32,
+    "capacity": 12,
+    "unit": "Stunde",
+    "basePrice": 29,
+    "description": "<p>Ruhiger Meetingraum mit großem Holztisch und Tageslicht — perfekt für Workshops und Kundentermine.</p><ul><li>WLAN, Beamer und Whiteboard</li><li>Kaffee und Wasser inklusive</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1600&q=80&fm=jpg", "alt": "Meetingraum mit ovalem Holztisch", "credit": "Benjamin Child / Unsplash" },
+      { "url": "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=1600&q=80&fm=jpg", "alt": "Arbeitsplätze mit Bildschirmen", "credit": "Annie Spratt / Unsplash" }
+    ]
+  },
+  {
+    "handle": "fotostudio-weissraum",
+    "title": "Fotostudio Weißraum",
+    "type": "Fotostudio",
+    "tags": ["beliebt"],
+    "district": "Berlin · Neukölln",
+    "area": 120,
+    "capacity": 15,
+    "unit": "Stunde",
+    "basePrice": 39,
+    "description": "<p>Großes Tageslicht-Studio mit Hohlkehle, Blitzanlage und Make-up-Bereich.</p><ul><li>Hohlkehle 6 × 4 m</li><li>Profoto-Blitzanlage inklusive</li><li>Umkleide und Make-up-Platz</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1768818928341-3b31b8965c6d?w=1600&q=80&fm=jpg", "alt": "Fotostudio mit Lichtequipment", "credit": "Vadim Yefremov / Unsplash" },
+      { "url": "https://images.unsplash.com/photo-1786325492063-8967ed6ad88d?w=1600&q=80&fm=jpg", "alt": "Studio mit Betonwänden und Regiestuhl", "credit": "Neon Wang / Unsplash" }
+    ]
+  },
+  {
+    "handle": "eventsaal-kristall",
+    "title": "Eventsaal „Kristall“",
+    "type": "Event-Location",
+    "tags": [],
+    "district": "Berlin · Charlottenburg",
+    "area": 260,
+    "capacity": 180,
+    "unit": "Tag",
+    "basePrice": 890,
+    "description": "<p>Festsaal mit Kristallleuchtern für Hochzeiten, Galas und Konferenzen.</p><ul><li>Bühne und Tonanlage</li><li>Catering-Küche</li><li>Barrierefreier Zugang</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1791791759125-921a90203790?w=1600&q=80&fm=jpg", "alt": "Festsaal mit Kristallleuchtern", "credit": "Lalit Jakhar / Unsplash" }
+    ]
+  },
+  {
+    "handle": "skyline-boardroom",
+    "title": "Skyline Boardroom",
+    "type": "Meetingraum",
+    "tags": ["neu"],
+    "district": "Berlin · Friedrichshain",
+    "area": 48,
+    "capacity": 16,
+    "unit": "Stunde",
+    "basePrice": 59,
+    "description": "<p>Boardroom im 14. Stock mit Panoramablick — für Vorstandssitzungen und Pitches mit Wow-Effekt.</p><ul><li>Videokonferenz-System</li><li>Getränke-Service</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1779700210487-a01758a3c55a?w=1600&q=80&fm=jpg", "alt": "Konferenzraum mit Panoramablick bei Sonnenuntergang", "credit": "Pavel Gromov / Unsplash" }
+    ]
+  },
+  {
+    "handle": "coworking-lounge-gruen",
+    "title": "Coworking-Lounge „Grün“",
+    "type": "Coworking",
+    "tags": [],
+    "district": "Berlin · Prenzlauer Berg",
+    "area": 70,
+    "capacity": 20,
+    "unit": "Tag",
+    "basePrice": 190,
+    "description": "<p>Gemütliche Lounge mit viel Grün und warmem Licht — für Team-Tage, Offsites und kreatives Arbeiten.</p><ul><li>Flexible Sitzbereiche</li><li>Kaffee-Flatrate</li></ul>",
+    "images": [
+      { "url": "https://images.unsplash.com/photo-1759301495186-d3787210df5b?w=1600&q=80&fm=jpg", "alt": "Lounge mit Pflanzen und warmem Licht", "credit": "Nimal Mathew / Unsplash" }
+    ]
+  }
+]

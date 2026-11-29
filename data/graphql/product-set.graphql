@@ -1,0 +1,14 @@
+mutation SetRoom($identifier: ProductSetIdentifiers, $input: ProductSetInput!) {
+  productSet(synchronous: true, identifier: $identifier, input: $input) {
+    product {
+      id
+      handle
+      title
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

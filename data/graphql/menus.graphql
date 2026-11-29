@@ -1,0 +1,9 @@
+query Menus {
+  menus(first: 20) {
+    nodes {
+      id
+      handle
+      title
+    }
+  }
+}

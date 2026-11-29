@@ -1,0 +1,14 @@
+# Uses the deprecated `input: CollectionInput` on purpose: in 2026-07 only CollectionInput
+# accepts `ruleSet`, which smart (automated) collections need.
+mutation CreateCollection($input: CollectionInput!) {
+  collectionCreate(input: $input) {
+    collection {
+      id
+      handle
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

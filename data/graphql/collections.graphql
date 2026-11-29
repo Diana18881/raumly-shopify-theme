@@ -1,0 +1,8 @@
+query Collections {
+  collections(first: 50) {
+    nodes {
+      id
+      handle
+    }
+  }
+}

@@ -1,0 +1,12 @@
+mutation EnableGerman {
+  shopLocaleEnable(locale: "de") {
+    shopLocale {
+      locale
+      published
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

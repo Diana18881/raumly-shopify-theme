@@ -1,0 +1,12 @@
+mutation PublishGerman {
+  shopLocaleUpdate(locale: "de", shopLocale: { published: true }) {
+    shopLocale {
+      locale
+      published
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
