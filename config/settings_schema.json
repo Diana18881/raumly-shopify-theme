@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Skeleton",
+    "theme_name": "Raumly",
     "theme_version": "0.1.0",
-    "theme_author": "Shopify",
+    "theme_author": "Raumly Demo",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
   },
@@ -16,10 +16,69 @@
       },
       {
         "type": "font_picker",
-        "id": "type_primary_font",
-        "default": "work_sans_n4",
-        "label": "t:general.primary"
+        "id": "type_heading_font",
+        "default": "fraunces_n6",
+        "label": "t:labels.heading_font"
       },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "inter_n4",
+        "label": "t:labels.body_font"
+      }
+    ]
+  },
+  {
+    "name": "t:general.colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_page",
+        "default": "#FAF8F5",
+        "label": "t:labels.color_page"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "default": "#FFFFFF",
+        "label": "t:labels.color_surface"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "default": "#F3EFE8",
+        "label": "t:labels.color_muted"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "default": "#14181D",
+        "label": "t:labels.color_text"
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "default": "#6B7480",
+        "label": "t:labels.color_text_secondary"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "default": "#2A6553",
+        "label": "t:labels.color_accent"
+      },
+      {
+        "type": "color",
+        "id": "color_highlight",
+        "default": "#C97F14",
+        "label": "t:labels.color_highlight"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "default": "#E7E0D4",
+        "label": "t:labels.color_border"
+      }
     ]
   },
   {
@@ -31,52 +90,35 @@
         "label": "t:labels.page_width",
         "options": [
           {
-            "value": "90rem",
+            "value": "80rem",
             "label": "t:options.page_width.narrow"
           },
           {
-            "value": "110rem",
+            "value": "90rem",
             "label": "t:options.page_width.wide"
           }
         ],
-        "default": "90rem"
+        "default": "80rem"
       },
       {
         "type": "range",
         "id": "min_page_margin",
-        "min": 10,
-        "max": 100,
-        "step": 1,
+        "min": 16,
+        "max": 96,
+        "step": 4,
         "unit": "px",
         "label": "t:labels.page_margin",
-        "default": 20
-      }
-    ]
-  },
-  {
-    "name": "t:general.colors",
-    "settings": [
-      {
-        "type": "color",
-        "id": "background_color",
-        "default": "#FFFFFF",
-        "label": "t:labels.background"
-      },
-      {
-        "type": "color",
-        "id": "foreground_color",
-        "default": "#333333",
-        "label": "t:labels.foreground"
+        "default": 24
       },
       {
         "type": "range",
-        "id": "input_corner_radius",
+        "id": "card_radius",
         "min": 0,
-        "max": 10,
-        "step": 1,
+        "max": 32,
+        "step": 2,
         "unit": "px",
-        "label": "t:labels.input_corner_radius",
-        "default": 4
+        "label": "t:labels.card_radius",
+        "default": 24
       }
     ]
   }

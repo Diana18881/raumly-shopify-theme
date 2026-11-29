@@ -1,18 +1,71 @@
+{% doc %}
+  Outputs the theme's design tokens as CSS custom properties.
+  Names match the Figma variables (color/bg/page → --color-bg-page).
+
+  @example
+  {% render 'css-variables' %}
+{% enddoc %}
+
+{% liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_font_medium = body_font | font_modify: 'weight', '500'
+  assign body_font_semibold = body_font | font_modify: 'weight', '600'
+%}
+
 {% style %}
-  {% # Loads all font variantions with display: swap %}
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font_medium | font_face: font_display: 'swap' }}
+  {{ body_font_semibold | font_face: font_display: 'swap' }}
 
   :root {
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading-weight: {{ heading_font.weight }};
+    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-weight: {{ body_font.weight }};
+    --font-body-weight-medium: {{ body_font_medium.weight | default: 500 }};
+    --font-body-weight-semibold: {{ body_font_semibold.weight | default: 600 }};
+
+    --color-bg-page: {{ settings.color_page }};
+    --color-bg-surface: {{ settings.color_surface }};
+    --color-bg-muted: {{ settings.color_muted }};
+    --color-bg-inverse: {{ settings.color_text }};
+    --color-bg-accent: {{ settings.color_accent }};
+    --color-bg-accent-hover: {{ settings.color_accent | color_darken: 8 }};
+    --color-bg-accent-subtle: {{ settings.color_accent | color_mix: '#ffffff', 13 }};
+    --color-bg-highlight: {{ settings.color_highlight | color_mix: '#ffffff', 16 }};
+
+    --color-text-primary: {{ settings.color_text }};
+    --color-text-secondary: {{ settings.color_text_secondary }};
+    --color-text-inverse: {{ settings.color_surface }};
+    --color-text-accent: {{ settings.color_accent }};
+    --color-text-highlight: {{ settings.color_highlight }};
+
+    --color-border-default: {{ settings.color_border }};
+    --color-border-strong: {{ settings.color_border | color_darken: 10 }};
+
+    --space-4: 0.25rem;
+    --space-8: 0.5rem;
+    --space-12: 0.75rem;
+    --space-16: 1rem;
+    --space-24: 1.5rem;
+    --space-32: 2rem;
+    --space-48: 3rem;
+    --space-64: 4rem;
+    --space-96: 6rem;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: {{ settings.card_radius }}px;
+    --radius-full: 999px;
+
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+
+    --font-primary--family: var(--font-body-family);
+    --color-background: var(--color-bg-page);
+    --color-foreground: var(--color-text-primary);
+    --style-border-radius-inputs: var(--radius-md);
   }
 {% endstyle %}
