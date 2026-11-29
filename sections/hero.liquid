@@ -1,0 +1,285 @@
+<div class="hero">
+  <div class="hero__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="display">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}
+      <div class="hero__text text-large text-secondary">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.show_search -%}
+      <form action="{{ routes.search_url }}" method="get" role="search" class="hero__search">
+        <label class="hero__field">
+          <span class="hero__field-label text-small text-secondary">{{ 'hero.search_label' | t }}</span>
+          <span class="hero__field-input">
+            {% render 'icon', name: 'search', size: 18 %}
+            <input type="search" name="q" placeholder="{{ 'hero.search_placeholder' | t }}" autocomplete="off">
+          </span>
+        </label>
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[prefix]" value="last">
+        {% render 'button', label: section.settings.search_button, type: 'submit' %}
+      </form>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="hero__trust text-small text-secondary" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            {% render 'icon', name: block.settings.icon, size: 16 %}
+            {{ block.settings.text }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="hero__media">
+    {%- if section.settings.image -%}
+      {{
+        section.settings.image
+        | image_url: width: 1400
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '(min-width: 990px) 45vw, 100vw',
+          widths: '600, 900, 1200, 1400',
+          class: 'hero__image'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'hero__image hero__image--placeholder' }}
+    {%- endif -%}
+
+    {%- if section.settings.chip_title != blank -%}
+      <div class="hero__chip">
+        <span class="hero__chip-dot" aria-hidden="true"></span>
+        <span>
+          <strong class="text-small">{{ section.settings.chip_title }}</strong>
+          <span class="text-small text-secondary">{{ section.settings.chip_text }}</span>
+        </span>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-64);
+    align-items: center;
+    padding-block: var(--space-64);
+  }
+
+  .hero__content {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .hero__search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.08);
+  }
+
+  .hero__field {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    padding: var(--space-8) var(--space-16);
+    cursor: text;
+  }
+
+  .hero__field-input {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--color-text-accent);
+  }
+
+  .hero__field input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    outline: none;
+  }
+
+  .hero__search:focus-within {
+    border-color: var(--color-bg-accent);
+  }
+
+  .hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24);
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero__trust .icon {
+    color: var(--color-text-accent);
+  }
+
+  .hero__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 14 / 15;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-muted);
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__chip {
+    position: absolute;
+    left: var(--space-24);
+    bottom: var(--space-24);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+  }
+
+  .hero__chip > span:last-child {
+    display: grid;
+  }
+
+  .hero__chip-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    box-shadow: 0 0 0 4px rgb(34 197 94 / 0.2);
+  }
+
+  @media (max-width: 989px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-32);
+      padding-block: var(--space-32) var(--space-48);
+    }
+
+    .hero__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero__search {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Räume mieten in Berlin"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Räume, die wirken."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Meetingräume, Fotostudios und Event-Locations — stundenweise oder tageweise buchen. Transparente Preise, sofortige Bestätigung.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_button",
+      "label": "Search button label",
+      "default": "Suchen"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "chip_title",
+      "label": "Availability chip title",
+      "default": "312 Räume heute verfügbar"
+    },
+    {
+      "type": "text",
+      "id": "chip_text",
+      "label": "Availability chip text",
+      "default": "in Berlin · ab 19 €/h"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust point",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "star", "label": "Star" },
+            { "value": "check", "label": "Check" },
+            { "value": "calendar", "label": "Calendar" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Sofort bestätigt"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "trust_item", "settings": { "icon": "star", "text": "4,9 aus 2.300 Bewertungen" } },
+        { "type": "trust_item", "settings": { "icon": "check", "text": "Kostenlos stornieren bis 48 h" } },
+        { "type": "trust_item", "settings": { "icon": "check", "text": "Sofort bestätigt" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

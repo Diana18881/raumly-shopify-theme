@@ -1,0 +1,140 @@
+<div class="how-it-works section section--muted full-width">
+  <div class="how-it-works__inner">
+    <header class="how-it-works__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="h1">{{ section.settings.heading }}</h2>
+    </header>
+
+    <ol class="how-it-works__steps" role="list">
+      {%- for block in section.blocks -%}
+        <li class="how-it-works__step" {{ block.shopify_attributes }}>
+          <div class="how-it-works__top">
+            <span class="how-it-works__icon">{% render 'icon', name: block.settings.icon, size: 24 %}</span>
+            <span class="how-it-works__number h2" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+          </div>
+          <h3 class="h3">{{ block.settings.title }}</h3>
+          <div class="text-secondary">{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% stylesheet %}
+  .how-it-works__inner {
+    display: grid;
+    gap: var(--space-48);
+    width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+    margin-inline: auto;
+  }
+
+  .how-it-works__header {
+    display: grid;
+    gap: var(--space-12);
+    text-align: center;
+  }
+
+  .how-it-works__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-24);
+    padding: 0;
+    list-style: none;
+  }
+
+  .how-it-works__step {
+    display: grid;
+    align-content: start;
+    gap: var(--space-16);
+    padding: var(--space-32);
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-lg);
+  }
+
+  .how-it-works__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .how-it-works__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-accent-subtle);
+    color: var(--color-text-accent);
+  }
+
+  .how-it-works__number {
+    color: var(--color-border-strong);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "How it works",
+  "tag": "section",
+  "class": "section-how-it-works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "In 3 Schritten"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "So funktioniert’s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "search", "label": "Search" },
+            { "value": "calendar", "label": "Calendar" },
+            { "value": "check", "label": "Check" },
+            { "value": "pin", "label": "Location" },
+            { "value": "users", "label": "People" }
+          ],
+          "default": "search"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Raum finden"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Filtern Sie nach Ort, Größe, Ausstattung und Preis.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        { "type": "step", "settings": { "icon": "search", "title": "Raum finden", "text": "<p>Filtern Sie nach Ort, Größe, Ausstattung und Preis. Echte Fotos, ehrliche Bewertungen.</p>" } },
+        { "type": "step", "settings": { "icon": "calendar", "title": "Termin wählen", "text": "<p>Wählen Sie Datum und Dauer — stundenweise, tageweise oder für ganze Monate.</p>" } },
+        { "type": "step", "settings": { "icon": "check", "title": "Sicher buchen", "text": "<p>Bezahlen Sie online und erhalten Sie sofort die Bestätigung mit allen Zugangsinfos.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

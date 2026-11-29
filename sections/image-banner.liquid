@@ -1,0 +1,130 @@
+<div class="image-banner section">
+  <div class="image-banner__card">
+    <div class="image-banner__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow image-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="h1">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="text-large image-banner__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        {% render 'button', label: section.settings.button_label, url: section.settings.button_link, icon: true %}
+      {%- endif -%}
+    </div>
+    <div class="image-banner__media">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '600, 900, 1200', class: 'image-banner__image'
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'image-banner__image' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .image-banner__card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    overflow: hidden;
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-lg);
+  }
+
+  .image-banner__content {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-24);
+    padding: var(--space-64);
+  }
+
+  .image-banner__eyebrow {
+    color: var(--color-bg-highlight);
+  }
+
+  .image-banner__text {
+    color: var(--color-border-strong);
+  }
+
+  .image-banner__media {
+    min-height: 320px;
+    background-color: var(--color-bg-muted);
+  }
+
+  .image-banner__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 899px) {
+    .image-banner__card {
+      grid-template-columns: 1fr;
+    }
+
+    .image-banner__content {
+      padding: var(--space-32);
+    }
+
+    .image-banner__media {
+      order: -1;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image banner",
+  "tag": "section",
+  "class": "section-image-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Für Gastgeber"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ihr Raum steht oft leer? Verdienen Sie damit."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Listen Sie Ihren Raum kostenlos. Sie bestimmen Preise und Verfügbarkeit — wir kümmern uns um Buchung und Zahlung.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Raum anbieten"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image banner"
+    }
+  ]
+}
+{% endschema %}

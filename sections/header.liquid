@@ -1,65 +1,233 @@
-<header>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
-
-  <div class="header__menu">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      {{ 'icon-account.svg' | inline_asset_content | link_to: routes.account_url }}
-    {% endif %}
-
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
-
-      {{ 'icon-cart.svg' | inline_asset_content }}
+<header class="site-header full-width">
+  <div class="site-header__inner">
+    <a href="{{ routes.root_url }}" class="site-header__logo">
+      {%- if section.settings.logo -%}
+        {{ section.settings.logo | image_url: width: 320 | image_tag: height: 32, alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <span class="site-header__mark" aria-hidden="true"></span>
+        <span class="site-header__name">{{ shop.name }}</span>
+      {%- endif -%}
     </a>
+
+    <details class="site-header__menu-toggle">
+      <summary aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu', size: 24 %}</summary>
+      <nav class="site-header__nav" aria-label="{{ 'header.menu' | t }}">
+        <ul role="list">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </details>
+
+    <div class="site-header__actions">
+      {%- if localization.available_languages.size > 1 -%}
+        {% form 'localization', class: 'site-header__locale' %}
+          <label for="HeaderLanguage" class="visually-hidden">{{ 'header.language' | t }}</label>
+          <select id="HeaderLanguage" name="locale_code" class="site-header__locale-select" data-auto-submit>
+            {%- for language in localization.available_languages -%}
+              <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                {{- language.iso_code | upcase -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          <noscript><button type="submit">{{ 'header.change_language' | t }}</button></noscript>
+        {% endform %}
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="site-header__icon" aria-label="{{ 'header.account' | t }}">
+          {% render 'icon', name: 'user', size: 22 %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" aria-label="{{ 'header.cart' | t: count: cart.item_count }}">
+        {% render 'icon', name: 'bag', size: 22 %}
+        <span class="site-header__cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
   </div>
 </header>
 
+{% javascript %}
+  document.querySelectorAll('[data-auto-submit]').forEach((select) => {
+    select.addEventListener('change', () => select.form.submit());
+  });
+{% endjavascript %}
+
 {% stylesheet %}
-  header {
-    height: 5rem;
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: color-mix(in srgb, var(--color-bg-page) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .site-header__inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-32);
+    width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+    margin-inline: auto;
+    padding-block: var(--space-16);
   }
-  header a {
-    position: relative;
+
+  .site-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    color: var(--color-foreground);
   }
-  header a sup {
-    position: absolute;
-    left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
+
+  .site-header__mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-bg-accent);
   }
-  header svg {
-    width: 2rem;
+
+  .site-header__name {
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight);
+    font-size: 1.625rem;
+    line-height: 1;
   }
-  header .header__menu,
-  header .header__icons {
+
+  .site-header__menu-toggle {
+    flex: 1;
+  }
+
+  .site-header__menu-toggle > summary {
+    display: none;
+  }
+
+  .site-header__nav ul {
     display: flex;
-    gap: 1rem;
+    justify-content: center;
+    gap: var(--space-32);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header__nav a {
+    font-size: 0.875rem;
+    font-weight: var(--font-body-weight-medium);
+    text-decoration: none;
+  }
+
+  .site-header__nav a:hover,
+  .site-header__nav a[aria-current='page'] {
+    color: var(--color-text-accent);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .site-header__locale-select {
+    border: 0;
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: var(--font-body-weight-medium);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+  }
+
+  .site-header__icon {
+    position: relative;
+    display: inline-flex;
+    text-decoration: none;
+  }
+
+  .site-header__cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 5px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-accent);
+    color: var(--color-text-inverse);
+    font-size: 0.75rem;
+    font-weight: var(--font-body-weight-semibold);
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .site-header__cart-count[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .site-header__inner {
+      gap: var(--space-16);
+    }
+
+    .site-header__logo {
+      order: 1;
+      flex: 1;
+    }
+
+    .site-header__menu-toggle {
+      flex: 0;
+      order: 0;
+    }
+
+    .site-header__menu-toggle > summary {
+      display: inline-flex;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .site-header__menu-toggle > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .site-header__menu-toggle .site-header__nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: var(--space-24) var(--page-margin);
+      background-color: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .site-header__nav ul {
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .site-header__nav a {
+      font-size: 1.125rem;
+    }
+
+    .site-header__actions {
+      order: 2;
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.header",
+  "class": "site-header-section",
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
     {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "main-menu"
     }
   ]
 }

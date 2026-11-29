@@ -37,6 +37,20 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "header": {
+    "account": "Account",
+    "cart": "Cart ({{ count }})",
+    "change_language": "Change language",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "search_label": "Where or what?",
+    "search_placeholder": "District, room type, …"
+  },
+  "rooms": {
+    "categories": "Room categories"
+  },
   "room": {
     "area": "{{ area }} m²",
     "badge_new": "New",

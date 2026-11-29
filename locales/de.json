@@ -37,6 +37,20 @@
     "expires_on": "Gültig bis {{ expires_on }}",
     "use_at_checkout": "Diese Geschenkkarte an der Kasse verwenden"
   },
+  "header": {
+    "account": "Konto",
+    "cart": "Warenkorb ({{ count }})",
+    "change_language": "Sprache ändern",
+    "language": "Sprache",
+    "menu": "Menü"
+  },
+  "hero": {
+    "search_label": "Wo oder was?",
+    "search_placeholder": "Bezirk, Raumtyp, …"
+  },
+  "rooms": {
+    "categories": "Raumkategorien"
+  },
   "room": {
     "area": "{{ area }} m²",
     "badge_new": "Neu",
