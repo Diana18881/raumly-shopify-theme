@@ -108,6 +108,10 @@
     "pagination": "Pagination",
     "price_from": "Minimum price",
     "price_to": "Maximum price",
-    "sort": "Sort by"
+    "sort": "Sort by",
+    "results": "Rooms"
+  },
+  "general": {
+    "meta_description": "Book meeting rooms, photo studios and event venues in Berlin by the hour or day. Transparent prices, instant confirmation."
   }
 }

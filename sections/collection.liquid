@@ -147,6 +147,7 @@
 
   {%- paginate collection.products by section.settings.per_page -%}
     {%- if collection.products.size > 0 -%}
+      <h2 class="visually-hidden">{{ 'collection.results' | t }}</h2>
       <ul class="collection__grid" role="list" data-animate-stagger>
         {%- for product in collection.products -%}
           <li data-animate>

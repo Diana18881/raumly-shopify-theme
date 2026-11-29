@@ -50,9 +50,11 @@
     {%- else -%}
       <img
         src="{{ 'raumly-hero.jpg' | asset_url }}"
+        srcset="{{ 'raumly-hero-640.jpg' | asset_url }} 640w, {{ 'raumly-hero.jpg' | asset_url }} 1000w"
+        sizes="(min-width: 990px) 45vw, 100vw"
         alt=""
-        width="1400"
-        height="1500"
+        width="1000"
+        height="1071"
         loading="eager"
         fetchpriority="high"
         class="hero__image"
@@ -182,7 +184,7 @@
   }
 
   .hero__content > * {
-    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hero-lift 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .hero__content > :nth-child(2) { animation-delay: 0.08s; }
@@ -212,9 +214,13 @@
     from { opacity: 0; transform: translateY(24px); }
   }
 
+  @keyframes hero-lift {
+    from { transform: translateY(18px); }
+  }
+
   @keyframes hero-reveal {
-    from { opacity: 0; clip-path: inset(12% 0 0 0 round var(--radius-lg)); }
-    to { opacity: 1; clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+    from { clip-path: inset(8% 0 0 0 round var(--radius-lg)); }
+    to { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
   }
 
   @keyframes hero-zoom {

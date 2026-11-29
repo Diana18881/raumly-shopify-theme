@@ -24,12 +24,14 @@
   </nav>
 
   <div class="product__layout">
-    <product-gallery class="product__gallery product__gallery--{{ images.size | at_most: 3 }}" data-animate>
+    <product-gallery class="product__gallery product__gallery--{{ images.size | at_most: 3 }}">
       {%- for media in images limit: 3 -%}
         {%- liquid
           assign image_loading = 'lazy'
+          assign image_priority = 'auto'
           if forloop.first
             assign image_loading = 'eager'
+            assign image_priority = 'high'
           endif
         -%}
         <button type="button" class="product__media" data-gallery-open="{{ forloop.index0 }}" aria-label="{{ 'product.open_gallery' | t: index: forloop.index }}">
@@ -38,6 +40,7 @@
             | image_url: width: 1600
             | image_tag:
               loading: image_loading,
+              fetchpriority: image_priority,
               sizes: '(min-width: 990px) 58vw, 100vw',
               widths: '600, 900, 1200, 1600',
               alt: media.alt

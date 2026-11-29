@@ -58,7 +58,7 @@
       {
         "type": "color",
         "id": "color_text_secondary",
-        "default": "#6B7480",
+        "default": "#566070",
         "label": "t:labels.color_text_secondary"
       },
       {

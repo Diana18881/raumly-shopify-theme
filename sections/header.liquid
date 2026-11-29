@@ -208,10 +208,27 @@
   }
 
   .site-header__name {
+    overflow: hidden;
     font-family: var(--font-heading-family);
     font-weight: var(--font-heading-weight);
     font-size: 1.625rem;
     line-height: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .site-header__logo {
+    min-width: 0;
+  }
+
+  @media (max-width: 599px) {
+    .site-header__name {
+      font-size: 1.25rem;
+    }
+
+    .site-header__actions {
+      gap: var(--space-12);
+    }
   }
 
   .site-header__nav--desktop {

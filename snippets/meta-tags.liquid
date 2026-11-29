@@ -97,9 +97,11 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
-  <meta
-    name="description"
-    content="{{ page_description | escape }}"
-  >
-{% endif %}
+{%- liquid
+  assign fallback_description = 'general.meta_description' | t
+  assign meta_description = page_description | default: shop.description | default: fallback_description
+-%}
+<meta
+  name="description"
+  content="{{ meta_description | escape }}"
+>

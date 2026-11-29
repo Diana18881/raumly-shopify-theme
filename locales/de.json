@@ -108,6 +108,10 @@
     "pagination": "Seitennavigation",
     "price_from": "Mindestpreis",
     "price_to": "Höchstpreis",
-    "sort": "Sortieren nach"
+    "sort": "Sortieren nach",
+    "results": "Räume"
+  },
+  "general": {
+    "meta_description": "Meetingräume, Fotostudios und Event-Locations in Berlin stunden- oder tageweise buchen. Transparente Preise, sofortige Bestätigung."
   }
 }
